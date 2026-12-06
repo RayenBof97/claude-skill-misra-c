@@ -208,6 +208,16 @@ identical, and one table to maintain beats two that drift apart.
 
 ---
 
+## Licence
+
+[MIT](LICENSE) — the skill files in this repository.
+
+The MISRA guidelines themselves are **not** covered by it: "MISRA", "MISRA C" and "MISRA C++" are
+registered trademarks of The MISRA Consortium Limited, and the official documents are copyright
+MISRA. This project is unofficial and unaffiliated.
+
+---
+
 ## Contributing
 
 Corrections to rule text, category or decidability are very welcome — open an issue with the
