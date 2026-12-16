@@ -1,6 +1,5 @@
 """Parsing and joining are tested without cppcheck; the end-to-end test skips without it."""
 import json
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -92,7 +91,9 @@ def test_missing_cppcheck_message_names_the_install_command(monkeypatch):
 
 def cppcheck_works() -> bool:
     """A usable cppcheck AND its misra addon: some packages ship without addons/."""
-    if not shutil.which("cppcheck"):
+    try:
+        check.find_cppcheck()   # same discovery the tool uses, not just PATH
+    except rules.MisraError:
         return False
     out = subprocess.run(
         [sys.executable, "-m", "misra_cli", "check", str(FIXTURE), "--format", "json"],

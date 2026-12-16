@@ -78,10 +78,21 @@ directory on your `PATH`. For `misra check` you also need cppcheck:
 
 > **Windows note.** cppcheck's MISRA checking is a Python addon (`addons/misra.py`), and
 > the winget package ships the binary without it. If `misra check` says *"Did not find
-> addon misra.py"*, either install from the
-> [official installer](https://cppcheck.sourceforge.io/), or fetch `misra.py` for your
-> cppcheck version and point at it:
-> `misra check src/ --addon-script path\to\misra.py` (or set `MISRA_ADDON_SCRIPT`).
+> addon misra.py"*, fetch the addon for **your** cppcheck version (`cppcheck --version`)
+> and point at it — no admin needed:
+>
+> ```powershell
+> $v = "2.23.0"                       # must match your cppcheck
+> $d = "$env:LOCALAPPDATA\cppcheck-addons"
+> New-Item -ItemType Directory -Force $d | Out-Null
+> "misra.py","misra_9.py","cppcheckdata.py" | ForEach-Object {
+>   Invoke-WebRequest "https://raw.githubusercontent.com/danmar/cppcheck/$v/addons/$_" -OutFile "$d\$_"
+> }
+> setx MISRA_ADDON_SCRIPT "$d\misra.py"
+> ```
+>
+> Then reopen the shell and run `misra doctor`. Per-run alternative:
+> `misra check src/ --addon-script path\to\misra.py`.
 > `misra rule`, `misra rules` and `misra matrix` need none of this.
 
 ---
