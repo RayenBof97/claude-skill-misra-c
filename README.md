@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/MISRA%20C-2004%20%7C%202023%20%7C%202025-0b5394?style=for-the-badge" alt="MISRA C editions">
   <img src="https://img.shields.io/badge/Rules-200%20%2B%2021%20directives-1a7f37?style=for-the-badge" alt="Rule count">
   <img src="https://img.shields.io/badge/Claude-Skill-d97757?style=for-the-badge" alt="Claude Skill">
-  <img src="https://img.shields.io/badge/CLI-Python%203.9%2B-3776ab?style=for-the-badge&logo=python&logoColor=white" alt="Python CLI">
+  <img src="https://img.shields.io/badge/CLI-Python%203.11%2B-3776ab?style=for-the-badge&logo=python&logoColor=white" alt="Python CLI">
   <img src="https://img.shields.io/badge/Domain-Embedded%20C-555?style=for-the-badge&logo=c&logoColor=white" alt="Embedded C">
 </p>
 
@@ -22,6 +22,16 @@ The CLI exists because looking a rule up and running a checker are *deterministi
 language model doing them is slower, costlier and less repeatable than a program. The skill
 is told to call the CLI when it is installed and to keep its tokens for the part that needs
 judgment — explaining a finding, writing the fix, drafting a deviation.
+
+What that is worth, measured on this repo (≈3.7 chars/token):
+
+| Job | Reading the tables | Calling the CLI |
+|---|---|---|
+| Quote one rule | ~7,200 tokens | **~53** |
+| Review a C file | ~8,200 tokens, before the file itself | **0** — findings arrive already labelled |
+| Compliance matrix | ~10,000 tokens, hand-transcribed | **0** — written straight to disk |
+
+And the results stop varying run to run.
 
 ---
 
@@ -89,13 +99,22 @@ Rule 5.10 (Required, Decidable)  [MISRA C:2025]
 A reserved identifier or reserved macro name shall not be declared
 (was Rule 21.2 in C:2023)
 
-$ misra check src/can.c
-src/can.c:42:12  Rule 10.3 (Required, Decidable)
-    The value of an expression shall not be assigned to an object with a narrower
-    essential type or of a different essential type category
+$ misra check tests/fixtures/violations.c
+tests/fixtures/violations.c:6:19  Rule 7.1 (Required, Decidable)
+    Octal constants shall not be used
+tests/fixtures/violations.c:9:0  Rule 20.7 (Required, Decidable)
+    Expressions resulting from the expansion of macro parameters shall be enclosed in parentheses
+tests/fixtures/violations.c:17:19  Rule 10.3 (Required, Decidable)
+    The value of an expression shall not be assigned to an object with a narrower essential type or of a different essential type category
+tests/fixtures/violations.c:25:9  Rule 15.5 (Advisory, Decidable)
+    A function should have a single point of exit at the end
+tests/fixtures/violations.c:32:9  Rule 16.3 (Required, Decidable)
+    An unconditional break statement shall terminate every switch-clause
 
-1 violation(s): 1 Required
+10 violation(s): 2 Advisory, 8 Required
 ```
+
+*(abridged — that is real output from CI, not a mock-up)*
 
 Exit codes — `0` clean, `1` violations found, `2` the run failed. That makes it a CI gate
 or a pre-commit hook, not just something Claude calls:

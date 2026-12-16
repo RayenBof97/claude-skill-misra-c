@@ -7,7 +7,7 @@ name = "misra-cli"
 version = "0.1.0"
 description = "Deterministic MISRA C rule lookup and compliance checking, for humans, CI and AI agents."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"   # 3.9 and 3.10 very likely work but are not tested in CI
 license = { file = "LICENSE" }
 authors = [{ name = "Bouafif Rayen" }]
 keywords = ["misra", "misra-c", "embedded", "static-analysis", "cppcheck", "functional-safety"]
