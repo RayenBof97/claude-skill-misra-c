@@ -28,7 +28,7 @@ def test_loopback_only(server):
     assert server.startswith("http://127.0.0.1:")
 
 
-@pytest.mark.parametrize("path", ["/", "/api/meta", "/api/rules", "/api/matrix"])
+@pytest.mark.parametrize("path", ["/", "/api/meta", "/api/rules", "/api/matrix", "/api/gep"])
 def test_without_the_token_everything_is_refused(server, path):
     with pytest.raises(urllib.error.HTTPError) as exc:
         get(server + path)
@@ -59,6 +59,12 @@ def test_rules_endpoint_filters(server):
 def test_matrix_downloads_a_row_per_guideline(server):
     _, body = get(server + "/api/matrix?t=test-token&edition=2023&format=csv")
     assert len(body.strip().splitlines()) == 222  # 221 guidelines + header
+
+
+def test_enforcement_plan_downloads(server):
+    _, body = get(server + "/api/gep?t=test-token&edition=2023&format=csv")
+    assert body.startswith("Guideline,MISRA Category,Compiler")
+    assert len(body.strip().splitlines()) == 222
 
 
 def test_unknown_edition_is_an_error_not_a_crash(server):

@@ -20,7 +20,8 @@ and loading one costs thousands of tokens to answer what a command answers in on
 | reading a rule table to quote a rule | `python -m misra_cli rule 10.3 -e 2023` |
 | scanning for rules about a topic | `python -m misra_cli rules --grep pointer --category required` |
 | reading a C file and judging it rule by rule | `python -m misra_cli check src/ -e 2023 --format json` |
-| transcribing a compliance matrix | `python -m misra_cli matrix -e 2023 -o matrix.md` |
+| transcribing a compliance matrix | `python -m misra_cli matrix -e 2023 -o gcs.md` |
+| writing out an enforcement plan | `python -m misra_cli gep -e 2023 -o gep.md` |
 
 `check` needs cppcheck installed; `python -m misra_cli doctor` says whether it is. The
 findings come back already labelled with category and decidability, so spend your tokens
@@ -115,6 +116,30 @@ Approved : <name, date>
 ```
 
 Mandatory rules get no deviation - say so and change the code.
+
+## The compliance artefacts (MISRA Compliance:2020)
+
+A claim of compliance is not a clean tool run; it is a set of documents. Name them
+correctly, and generate the two table-shaped ones rather than transcribing them:
+
+| Artefact | What it records | Command |
+|---|---|---|
+| Guideline enforcement plan (GEP) | how each guideline is checked: compiler, analysis tool, or a named manual review | `misra gep` |
+| Guideline re-categorization plan (GRP) | any guideline the project moves to a stricter category | - |
+| Deviation records | every violation of a Required (or re-categorized-to-Required) guideline, with justification | template above |
+| Guideline compliance summary (GCS) | the compliance level claimed for every guideline, at the end of the project | `misra matrix` |
+
+The level a guideline may claim in the GCS depends on its category:
+
+| MISRA Category | May claim |
+|---|---|
+| Mandatory | Compliant |
+| Required | Compliant, Deviations |
+| Advisory | Compliant, Deviations, Violations, Disapplied |
+
+"Deviations" means there are violations and all are covered by deviation records;
+"Violations" means some are not; "Disapplied" means compliance was never checked.
+Re-categorization only ever moves a guideline to a stricter category, never a looser one.
 
 ## Tooling
 

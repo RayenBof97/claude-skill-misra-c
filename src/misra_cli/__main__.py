@@ -73,7 +73,12 @@ def build_parser() -> argparse.ArgumentParser:
         help="path to cppcheck's misra.py, for packages that ship without addons/",
     )
 
-    mat = sub.add_parser("matrix", help="emit a compliance-matrix skeleton")
+    gep = sub.add_parser("gep", help="emit a guideline enforcement plan skeleton")
+    _add_edition(gep)
+    gep.add_argument("--format", choices=("md", "csv"), default="md")
+    gep.add_argument("-o", "--output", metavar="FILE", help="write here instead of stdout")
+
+    mat = sub.add_parser("matrix", help="emit a guideline compliance summary skeleton")
     _add_edition(mat)
     mat.add_argument("--format", choices=("md", "csv"), default="md")
     mat.add_argument("-o", "--output", metavar="FILE", help="write here instead of stdout")
@@ -154,6 +159,10 @@ def main(argv: list[str] | None = None) -> int:
                 for note in notes:
                     print(f"cppcheck: {note}", file=sys.stderr)
             return 1 if findings else 0
+
+        if args.command == "gep":
+            _write(report.enforcement_plan(args.edition, args.format), args.output)
+            return 0
 
         if args.command == "matrix":
             _write(report.matrix(args.edition, args.format), args.output)

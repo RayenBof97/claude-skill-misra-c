@@ -89,7 +89,7 @@
 <nav>
   <button id="tab-rules" aria-selected="true" onclick="showTab('rules')">Rules</button>
   <button id="tab-check" aria-selected="false" onclick="showTab('check')">Check code</button>
-  <button id="tab-matrix" aria-selected="false" onclick="showTab('matrix')">Compliance matrix</button>
+  <button id="tab-matrix" aria-selected="false" onclick="showTab('matrix')">Compliance artefacts</button>
 </nav>
 
 <main>
@@ -128,13 +128,24 @@
   </section>
 
   <section id="pane-matrix" hidden>
-    <p>A compliance claim needs a row for every guideline. Download the skeleton, then fill in
-       the Compliance column with Compliant, Deviation, Disapplied or Not applicable.</p>
+    <p>MISRA Compliance:2020 asks for one row per guideline in each of two artefacts.
+       Download a skeleton and fill it in.</p>
+    <h3>Guideline compliance summary</h3>
+    <p class="note">What compliance level the project claims for each guideline, at the end
+       of the project. Permitted levels depend on the category: Mandatory can only be
+       Compliant; Required adds Deviations; Advisory adds Violations and Disapplied.</p>
     <div class="controls">
-      <button class="ghost" onclick="downloadMatrix('md')">Download Markdown</button>
-      <button class="ghost" onclick="downloadMatrix('csv')">Download CSV</button>
+      <button class="ghost" onclick="download('matrix', 'md')">Download Markdown</button>
+      <button class="ghost" onclick="download('matrix', 'csv')">Download CSV</button>
     </div>
-    <p class="note">Uses the edition selected on the Rules tab.</p>
+    <h3>Guideline enforcement plan</h3>
+    <p class="note">How each guideline is to be checked - by the compiler, by an analysis
+       tool, or by a named manual review procedure.</p>
+    <div class="controls">
+      <button class="ghost" onclick="download('gep', 'md')">Download Markdown</button>
+      <button class="ghost" onclick="download('gep', 'csv')">Download CSV</button>
+    </div>
+    <p class="note">Both use the edition selected on the Rules tab.</p>
   </section>
 </main>
 
@@ -236,8 +247,8 @@ async function runCheck() {
       <span class="text">${esc(x.text)}</span></li>`).join("") + `</ul>`;
 }
 
-function downloadMatrix(fmt) {
-  location.href = `/api/matrix?edition=${$("edition").value}&format=${fmt}&t=${TOKEN}`;
+function download(kind, fmt) {
+  location.href = `/api/${kind}?edition=${$("edition").value}&format=${fmt}&t=${TOKEN}`;
 }
 
 boot();

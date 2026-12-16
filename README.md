@@ -104,7 +104,7 @@ Measured on this repository (≈3.7 characters per token):
 |---|---|---|
 | Quote one rule | ~7,200 tokens | **~53** |
 | Review a C file | ~8,200 tokens *before* the file itself | **0** — findings arrive already labelled |
-| Produce a compliance matrix | ~10,000 tokens, hand-transcribed | **0** — written straight to disk |
+| Produce a compliance summary | ~10,000 tokens, hand-transcribed | **0** — written straight to disk |
 
 The skill is told to call the CLI when it is installed, and to spend its tokens on the
 part that genuinely needs judgment: explaining a finding, writing the fix, drafting a
@@ -205,7 +205,7 @@ Ready: `misra check <paths>` will run.
 misra rule 10.3                       # what does a rule say?
 misra rules --grep pointer            # which rules are about pointers?
 misra check src/                      # what is wrong with my code?
-misra matrix -o compliance.md         # start a compliance matrix
+misra matrix -o gcs.md                # start a guideline compliance summary
 ```
 
 Then, in Claude:
@@ -224,6 +224,7 @@ Then, in Claude:
 | `misra matrix` | Compliance-matrix skeleton (Markdown or CSV) | no |
 | `misra rule-texts` | The rule-texts file cppcheck's addon needs | no |
 | `misra doctor` | What is installed, and what to install | no |
+| `misra gep` | Emit a guideline enforcement plan skeleton | no |
 | `misra ui` | Open the local web UI in a browser | for checking |
 
 Every command takes `-e / --edition {2004,2023,2025}` (default **2023**).
@@ -333,16 +334,42 @@ volatile uint32_t *const uart = (volatile uint32_t *)0x40011000U;
 (`21.1`→`20.15`, `21.2`→`5.10`) are translated for you, so findings match the edition you
 asked for. C:2004 is available for `rule`, `rules` and `matrix`, but not for `check`.
 
-### `misra matrix` — the compliance matrix
+### `misra matrix` and `misra gep` — the compliance artefacts
 
-A claim of MISRA compliance needs a row for *every* guideline saying Compliant, Deviation,
-Disapplied or Not applicable. This gives you that skeleton, pre-filled with id, category
-and decidability:
+A clean tool run is not a compliance claim. **MISRA Compliance:2020** — the free MISRA
+document that defines what claiming compliance actually requires — asks for four artefacts,
+two of which are a table with one row per guideline. Those two the tool writes for you:
 
 ```bash
-misra matrix -e 2023 -o compliance.md      # 221 rows
-misra matrix -e 2025 --format csv -o compliance.csv
+misra matrix -e 2023 -o gcs.md             # guideline compliance summary, 221 rows
+misra gep    -e 2023 -o gep.md             # guideline enforcement plan,   221 rows
+misra matrix -e 2025 --format csv -o gcs.csv
 ```
+
+| Artefact | Records | Tool |
+|---|---|---|
+| **Guideline enforcement plan** (GEP) | how each guideline is checked — compiler, analysis tool, or a named manual review procedure | `misra gep` |
+| **Guideline re-categorization plan** (GRP) | any guideline the project moves to a stricter category | yours to write |
+| **Deviation records** | each violation of a Required guideline, with justification, risk and sign-off | `misra rule` + the skill's template |
+| **Guideline compliance summary** (GCS) | the level of compliance claimed for every guideline, at the end of the project | `misra matrix` |
+
+The GCS is not free text. The level a guideline may claim depends on its MISRA category:
+
+| MISRA Category | Compliance levels that may be claimed |
+|---|---|
+| Mandatory | Compliant |
+| Required | Compliant, Deviations |
+| Advisory | Compliant, Deviations, Violations, Disapplied |
+
+*Compliant* — no violations. *Deviations* — violations, all covered by deviation records.
+*Violations* — violations not covered. *Disapplied* — compliance was never checked.
+A Mandatory guideline can only ever be Compliant, which is why the tool refuses to treat
+a Mandatory finding as deviable.
+
+> **One honest gap:** directive rows come out with an empty category. The public tool-vendor
+> tables this database is built from record a directive's tool support but not its MISRA
+> category, and guessing it would put a wrong value into a compliance document. Fill those
+> 21 cells in from your copy of the MISRA guidelines.
 
 ---
 

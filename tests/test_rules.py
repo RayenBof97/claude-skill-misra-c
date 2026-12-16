@@ -102,6 +102,28 @@ def test_matrix_has_a_row_per_guideline():
     assert len(csv_out.strip().splitlines()) == 222  # + header
 
 
+def test_compliance_summary_uses_the_documented_columns():
+    # MISRA Compliance:2020 s7.3 names these three columns, and limits which
+    # compliance levels each category may claim.
+    md = report.matrix("2023", "md")
+    assert "| Guideline | MISRA Category | Compliance |" in md
+    assert report.PERMITTED["Mandatory"] == ("Compliant",)
+    assert "Violations" not in report.PERMITTED["Required"]
+    assert "Disapplied" in report.PERMITTED["Advisory"]
+
+
+def test_enforcement_plan_has_a_row_per_guideline():
+    rows = report.enforcement_plan("2023", "csv").strip().splitlines()
+    assert rows[0] == "Guideline,MISRA Category,Compiler,Analysis tool,Manual review"
+    assert len(rows) == 222  # + header
+
+
+def test_directive_category_is_left_blank_not_guessed():
+    # The public tables this database is built from do not record directive categories.
+    row = [l for l in report.matrix("2023", "csv").splitlines() if l.startswith("Dir 1.1")]
+    assert row == ["Dir 1.1,,"]
+
+
 def test_rule_texts_covers_every_rule():
     text = report.rule_texts("2023")
     headers = [l for l in text.splitlines() if l.startswith("Rule ")]

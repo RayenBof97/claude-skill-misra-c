@@ -88,11 +88,13 @@ class Handler(BaseHTTPRequestHandler):
                         query.get("kind", ["all"])[0],
                     )
                 )
-            elif url.path == "/api/matrix":
+            elif url.path in ("/api/matrix", "/api/gep"):
                 edition = query.get("edition", [rules.DEFAULT_EDITION])[0]
                 fmt = query.get("format", ["md"])[0]
-                text = report.matrix(edition, fmt)
-                name = f"misra-c-{edition}-compliance-matrix.{'csv' if fmt == 'csv' else 'md'}"
+                gep = url.path == "/api/gep"
+                text = (report.enforcement_plan if gep else report.matrix)(edition, fmt)
+                stem = "enforcement-plan" if gep else "compliance-summary"
+                name = f"misra-c-{edition}-{stem}.{'csv' if fmt == 'csv' else 'md'}"
                 self._send(
                     200,
                     text.encode("utf-8"),
