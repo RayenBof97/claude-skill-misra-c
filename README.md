@@ -25,6 +25,7 @@
 - [Install](#install)
 - [Quick start](#quick-start)
 - [Using the CLI](#using-the-cli)
+- [The web UI](#the-web-ui)
 - [Using the skill with Claude](#using-the-skill-with-claude)
 - [What MISRA-conformant code looks like](#what-misra-conformant-code-looks-like)
 - [How it works inside](#how-it-works-inside)
@@ -223,6 +224,7 @@ Then, in Claude:
 | `misra matrix` | Compliance-matrix skeleton (Markdown or CSV) | no |
 | `misra rule-texts` | The rule-texts file cppcheck's addon needs | no |
 | `misra doctor` | What is installed, and what to install | no |
+| `misra ui` | Open the local web UI in a browser | for checking |
 
 Every command takes `-e / --edition {2004,2023,2025}` (default **2023**).
 
@@ -341,6 +343,34 @@ and decidability:
 misra matrix -e 2023 -o compliance.md      # 221 rows
 misra matrix -e 2025 --format csv -o compliance.csv
 ```
+
+---
+
+## The web UI
+
+Prefer clicking to typing? One command, no extra install:
+
+```bash
+misra ui
+```
+
+It opens a page in your browser with the whole rule set searchable, a checker you can point
+at a folder, and the compliance matrix as a download.
+
+![Browsing the rules](docs/ui-rules.jpg)
+
+Search any of the three editions at once by text, category or kind — 31 of the 221 C:2023
+guidelines mention pointers.
+
+![Checking a file](docs/ui-check.jpg)
+
+Type a path, pick which categories you care about, and get the same findings the CLI gives,
+counted by severity.
+
+**It is local and private.** The server binds to `127.0.0.1` only and the URL carries a
+random one-run token, so a page you happen to have open in another tab cannot drive it.
+Nothing leaves your machine, and it works offline — no CDN, no fonts, no telemetry.
+`--port` pins the port, `--no-browser` just prints the URL.
 
 ---
 

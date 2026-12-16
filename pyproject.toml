@@ -38,4 +38,4 @@ package-dir = { "" = "src" }
 where = ["src"]
 
 [tool.setuptools.package-data]
-misra_cli = ["data/*.json"]
+misra_cli = ["data/*.json", "data/*.html"]

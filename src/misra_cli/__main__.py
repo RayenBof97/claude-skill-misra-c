@@ -85,6 +85,10 @@ def build_parser() -> argparse.ArgumentParser:
     doc = sub.add_parser("doctor", help="report what is installed")
     doc.add_argument("--cppcheck", metavar="PATH")
 
+    web = sub.add_parser("ui", help="open the local web UI in a browser")
+    web.add_argument("--port", type=int, default=0, help="default: a free port")
+    web.add_argument("--no-browser", action="store_true", help="just print the URL")
+
     return p
 
 
@@ -161,6 +165,11 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.command == "doctor":
             return check.doctor(args.cppcheck)
+
+        if args.command == "ui":
+            from . import ui  # imported late: starts a server, not needed otherwise
+
+            return ui.serve(args.port, not args.no_browser)
 
     except rules.MisraError as exc:
         print(f"misra: {exc}", file=sys.stderr)

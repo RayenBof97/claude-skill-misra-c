@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISRA C</title>
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f6f7f9; --line: #e2e5ea; --fg: #14171c; --dim: #5b6472;
+    --accent: #0b5394; --mand: #b3261e; --req: #a35b00; --adv: #1a7f37; --dir: #5a4bb3;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11141a; --panel: #171b23; --line: #272d38; --fg: #e6e9ef; --dim: #98a2b3;
+      --accent: #6ea8fe; --mand: #ff6b6b; --req: #e0a458; --adv: #5fd47f; --dir: #a99cf5;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--panel);
+    position: sticky; top: 0; z-index: 10;
+  }
+  h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+  h1 span { color: var(--dim); font-weight: 400; }
+  .grow { flex: 1; }
+  .status { font-size: 12.5px; color: var(--dim); display: flex; align-items: center; gap: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--adv); }
+  .dot.bad { background: var(--mand); }
+  nav { display: flex; gap: 4px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+  nav button {
+    background: none; border: 0; border-bottom: 2px solid transparent; color: var(--dim);
+    padding: 11px 14px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  nav button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+  main { padding: 20px; max-width: 1100px; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  input[type=text], select {
+    background: var(--bg); color: var(--fg); border: 1px solid var(--line);
+    border-radius: 7px; padding: 8px 10px; font: inherit; font-size: 14px;
+  }
+  input[type=text] { min-width: 260px; flex: 1; }
+  input[type=text]:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  button.go {
+    background: var(--accent); color: #fff; border: 0; border-radius: 7px;
+    padding: 9px 16px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer;
+  }
+  button.go:disabled { opacity: .5; cursor: default; }
+  button.ghost {
+    background: none; color: var(--fg); border: 1px solid var(--line); border-radius: 7px;
+    padding: 8px 12px; font: inherit; font-size: 13.5px; cursor: pointer;
+  }
+  .count { color: var(--dim); font-size: 13px; margin-bottom: 10px; }
+  ul.list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  ul.list li { display: flex; gap: 12px; padding: 11px 14px; border-top: 1px solid var(--line); align-items: baseline; }
+  ul.list li:first-child { border-top: 0; }
+  ul.list li:nth-child(even) { background: var(--panel); }
+  .id { font-family: var(--mono); font-size: 13px; white-space: nowrap; min-width: 86px; }
+  .tag {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .04em; font-weight: 600;
+    white-space: nowrap; min-width: 74px;
+  }
+  .Mandatory { color: var(--mand); } .Required { color: var(--req); }
+  .Advisory { color: var(--adv); } .Directive { color: var(--dir); }
+  .und { color: var(--dim); font-size: 11.5px; white-space: nowrap; }
+  .text { flex: 1; }
+  .was { color: var(--dim); font-size: 12.5px; }
+  .where { font-family: var(--mono); font-size: 12.5px; color: var(--dim); white-space: nowrap; }
+  .empty, .error { padding: 16px; border: 1px dashed var(--line); border-radius: 10px; color: var(--dim); }
+  .error { border-color: var(--mand); color: var(--mand); white-space: pre-wrap; font-size: 13.5px; }
+  .note { font-size: 12.5px; color: var(--dim); margin-top: 14px; }
+  .chips { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+  .chips label { display: flex; gap: 5px; align-items: center; color: var(--dim); }
+  .summary { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; font-size: 14px; }
+  .summary b { font-size: 20px; display: block; font-weight: 600; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MISRA C <span id="edlabel"></span></h1>
+  <div class="grow"></div>
+  <div class="status"><span class="dot" id="ccdot"></span><span id="ccinfo">checking…</span></div>
+</header>
+
+<nav>
+  <button id="tab-rules" aria-selected="true" onclick="showTab('rules')">Rules</button>
+  <button id="tab-check" aria-selected="false" onclick="showTab('check')">Check code</button>
+  <button id="tab-matrix" aria-selected="false" onclick="showTab('matrix')">Compliance matrix</button>
+</nav>
+
+<main>
+  <section id="pane-rules">
+    <div class="controls">
+      <input type="text" id="grep" placeholder="Search rule text — pointer, switch, essential type…" oninput="debounced()">
+      <select id="edition" onchange="editionChanged()"></select>
+      <select id="category" onchange="loadRules()">
+        <option value="">All categories</option>
+      </select>
+      <select id="kind" onchange="loadRules()">
+        <option value="all">Rules and directives</option>
+        <option value="rules">Rules only</option>
+        <option value="directives">Directives only</option>
+      </select>
+    </div>
+    <div class="count" id="rulecount"></div>
+    <ul class="list" id="rulelist"></ul>
+  </section>
+
+  <section id="pane-check" hidden>
+    <div class="controls">
+      <input type="text" id="paths" placeholder="Path to a .c file or a folder — e.g. src/ or drivers/can.c">
+      <button class="go" id="runbtn" onclick="runCheck()">Check</button>
+    </div>
+    <div class="chips">
+      <label><input type="checkbox" class="cat" value="mandatory" checked> Mandatory</label>
+      <label><input type="checkbox" class="cat" value="required" checked> Required</label>
+      <label><input type="checkbox" class="cat" value="advisory" checked> Advisory</label>
+    </div>
+    <div id="checkout" style="margin-top:16px"></div>
+    <p class="note">
+      Findings come from cppcheck's MISRA addon, which covers roughly the decidable rules.
+      A clean run is not a compliance claim: undecidable rules and every directive still need review.
+    </p>
+  </section>
+
+  <section id="pane-matrix" hidden>
+    <p>A compliance claim needs a row for every guideline. Download the skeleton, then fill in
+       the Compliance column with Compliant, Deviation, Disapplied or Not applicable.</p>
+    <div class="controls">
+      <button class="ghost" onclick="downloadMatrix('md')">Download Markdown</button>
+      <button class="ghost" onclick="downloadMatrix('csv')">Download CSV</button>
+    </div>
+    <p class="note">Uses the edition selected on the Rules tab.</p>
+  </section>
+</main>
+
+<script>
+const TOKEN = "__TOKEN__";
+const api = (p, o = {}) => fetch(p + (p.includes("?") ? "&" : "?") + "t=" + TOKEN,
+  { ...o, headers: { "X-Misra-Token": TOKEN, "Content-Type": "application/json" } });
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+let META = null, timer = null;
+const debounced = () => { clearTimeout(timer); timer = setTimeout(loadRules, 180); };
+
+function showTab(name) {
+  for (const t of ["rules", "check", "matrix"]) {
+    $("pane-" + t).hidden = t !== name;
+    $("tab-" + t).setAttribute("aria-selected", String(t === name));
+  }
+}
+
+async function boot() {
+  META = await (await api("/api/meta")).json();
+  const sel = $("edition");
+  for (const [ed, n] of Object.entries(META.editions)) {
+    const o = document.createElement("option");
+    o.value = ed;
+    o.textContent = `C:${ed} — ${n.rules} rules` + (n.directives ? ` + ${n.directives} directives` : "");
+    if (ed === META.default_edition) o.selected = true;
+    sel.append(o);
+  }
+  for (const c of META.categories) {
+    const o = document.createElement("option");
+    o.value = c.toLowerCase(); o.textContent = c;
+    $("category").append(o);
+  }
+  $("ccdot").className = "dot" + (META.cppcheck.ok ? "" : " bad");
+  $("ccinfo").textContent = META.cppcheck.ok ? META.cppcheck.detail : "cppcheck unavailable";
+  $("ccinfo").title = META.cppcheck.detail;
+  if (!META.cppcheck.ok) $("runbtn").disabled = true;
+  editionChanged();
+}
+
+function editionChanged() {
+  $("edlabel").textContent = ":" + $("edition").value;
+  loadRules();
+}
+
+async function loadRules() {
+  const q = new URLSearchParams({
+    edition: $("edition").value, category: $("category").value,
+    grep: $("grep").value, kind: $("kind").value,
+  });
+  const list = await (await api("/api/rules?" + q)).json();
+  $("rulecount").textContent = `${list.length} guideline${list.length === 1 ? "" : "s"}`;
+  $("rulelist").innerHTML = list.map(r => {
+    const dir = r.kind === "directive";
+    const cat = dir ? "Directive" : r.category;
+    const extra = dir ? r.tool_support : (r.decidable ? "Decidable" : "Undecidable");
+    const was = r.renumbered_from ? ` <span class="was">(was ${r.renumbered_from})</span>` : "";
+    return `<li><span class="id">${dir ? "Dir " : "Rule "}${esc(r.id)}</span>
+      <span class="tag ${cat}">${esc(cat)}</span>
+      <span class="und">${esc(extra)}</span>
+      <span class="text">${esc(r.text)}${was}</span></li>`;
+  }).join("") || `<li><span class="text">Nothing matches that filter.</span></li>`;
+}
+
+async function runCheck() {
+  const paths = $("paths").value.trim();
+  if (!paths) return;
+  const cats = [...document.querySelectorAll(".cat:checked")].map(c => c.value);
+  $("runbtn").disabled = true;
+  $("checkout").innerHTML = `<div class="empty">Running cppcheck…</div>`;
+  const res = await api("/api/check", {
+    method: "POST",
+    body: JSON.stringify({ paths: [paths], edition: $("edition").value, categories: cats }),
+  });
+  const data = await res.json();
+  $("runbtn").disabled = false;
+  if (data.error) { $("checkout").innerHTML = `<div class="error">${esc(data.error)}</div>`; return; }
+  const f = data.findings;
+  if (!f.length) {
+    $("checkout").innerHTML = `<div class="empty">No violations in the selected categories.
+      That is not a compliance claim.</div>`;
+    return;
+  }
+  const by = c => f.filter(x => x.category === c).length;
+  $("checkout").innerHTML = `
+    <div class="summary">
+      <div><b>${f.length}</b> findings</div>
+      <div class="Mandatory"><b>${by("Mandatory")}</b> Mandatory</div>
+      <div class="Required"><b>${by("Required")}</b> Required</div>
+      <div class="Advisory"><b>${by("Advisory")}</b> Advisory</div>
+    </div>
+    <ul class="list">` + f.map(x => `<li>
+      <span class="where">${esc(x.file)}:${x.line}</span>
+      <span class="id">Rule ${esc(x.rule)}</span>
+      <span class="tag ${esc(x.category)}">${esc(x.category)}</span>
+      <span class="und">${x.decidable ? "Decidable" : "Undecidable"}</span>
+      <span class="text">${esc(x.text)}</span></li>`).join("") + `</ul>`;
+}
+
+function downloadMatrix(fmt) {
+  location.href = `/api/matrix?edition=${$("edition").value}&format=${fmt}&t=${TOKEN}`;
+}
+
+boot();
+</script>
+</body>
+</html>
