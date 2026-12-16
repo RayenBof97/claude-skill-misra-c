@@ -1,6 +1,7 @@
 # MISRA C — a Claude Skill and a CLI
 
 <p align="center">
+  <a href="https://github.com/RayenBof97/claude-skill-misra-c/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/RayenBof97/claude-skill-misra-c/ci.yml?branch=main&style=for-the-badge&label=CI" alt="CI"></a>
   <img src="https://img.shields.io/badge/MISRA%20C-2004%20%7C%202023%20%7C%202025-0b5394?style=for-the-badge" alt="MISRA C editions">
   <img src="https://img.shields.io/badge/Rules-200%20%2B%2021%20directives-1a7f37?style=for-the-badge" alt="Rule count">
   <img src="https://img.shields.io/badge/Claude-Skill-d97757?style=for-the-badge" alt="Claude Skill">
