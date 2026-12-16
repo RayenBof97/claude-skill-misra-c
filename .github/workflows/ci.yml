@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install cppcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck
+          cppcheck --version
+
+      - name: Install
+        run: pip install -e ".[dev]"
+
+      - name: Rule database is in sync with the Markdown tables
+        run: |
+          python scripts/build_rules.py
+          git diff --exit-code -- src/misra_cli/data/rules.json \
+            || { echo "::error::rules.json is stale - run 'python scripts/build_rules.py' and commit the result"; exit 1; }
+
+      - name: Doctor
+        run: misra doctor
+
+      - name: Tests
+        run: pytest -q
+
+      - name: The checker actually finds the planted violations
+        run: |
+          misra check tests/fixtures/violations.c && {
+            echo "::error::expected violations in the fixture, got a clean run"
+            exit 1
+          } || test $? -eq 1

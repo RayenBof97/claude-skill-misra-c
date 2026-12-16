@@ -1,0 +1,3050 @@
+{
+ "2004": {
+  "rules": {
+   "1.1": {
+    "text": "All code shall conform to ISO/IEC 9899:1990 C programming language, as amended/corrected by COR1:1995, AMD1:1995, COR2:1996",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "1.2": {
+    "text": "No reliance shall be placed on undefined or unspecified behaviour",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "1.3": {
+    "text": "Multiple compilers and/or languages shall only be used if there is a common defined interface standard for object code to which the languages/compilers/assemblers conform",
+    "category": "Required",
+    "decidable": false,
+    "statically_enforceable": false
+   },
+   "1.4": {
+    "text": "The compiler/linker shall be checked to ensure that 31 character significance and case sensitivity are supported for external identifiers",
+    "category": "Required",
+    "decidable": false,
+    "statically_enforceable": false
+   },
+   "1.5": {
+    "text": "Floating-point implementations should comply with a defined floating-point standard",
+    "category": "Advisory",
+    "decidable": false,
+    "statically_enforceable": false
+   },
+   "2.1": {
+    "text": "Assembly language shall be encapsulated and isolated",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "2.2": {
+    "text": "Source code shall only use C-style comments",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "2.3": {
+    "text": "The character sequence /* shall not be used within a comment",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "2.4": {
+    "text": "Sections of code should not be 'commented out'",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "3.1": {
+    "text": "All usage of implementation-defined behaviour shall be documented",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "3.2": {
+    "text": "The character set and the corresponding encoding shall be documented",
+    "category": "Required",
+    "decidable": false,
+    "statically_enforceable": false
+   },
+   "3.3": {
+    "text": "The implementation of integer division in the chosen compiler should be determined, documented and taken into account",
+    "category": "Advisory",
+    "decidable": false,
+    "statically_enforceable": false
+   },
+   "3.4": {
+    "text": "All uses of the #pragma directive shall be documented and explained",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "3.5": {
+    "text": "If it is being relied upon, the implementation-defined behaviour and packing of bitfields shall be documented",
+    "category": "Required",
+    "decidable": false,
+    "statically_enforceable": false
+   },
+   "3.6": {
+    "text": "All libraries used in production code shall be written to comply with the provisions of this document, and shall have been subject to appropriate validation",
+    "category": "Required",
+    "decidable": false,
+    "statically_enforceable": false
+   },
+   "4.1": {
+    "text": "Only those escape sequences that are defined in the ISO C standard shall be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "4.2": {
+    "text": "Trigraphs shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "5.1": {
+    "text": "Identifiers (internal and external) shall not rely on the significance of more than 31 characters",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "5.2": {
+    "text": "Identifiers in an inner scope shall not use the same name as an identifier in an outer scope, and therefore hide that identifier",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "5.3": {
+    "text": "A typedef name shall be a unique identifier",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "5.4": {
+    "text": "A tag name shall be a unique identifier",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "5.5": {
+    "text": "No object or function identifier with static storage duration should be reused",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "5.6": {
+    "text": "No identifier in one name space should have the same spelling as an identifier in another name space, with the exception of structure member and union member names",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "5.7": {
+    "text": "No identifier name should be reused",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "6.1": {
+    "text": "The plain char type shall be used only for the storage and use of character values",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "6.2": {
+    "text": "Signed and unsigned char type shall be used only for the storage and use of numeric values",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "6.3": {
+    "text": "Typedefs that indicate size and signedness should be used in place of the basic numerical types",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "6.4": {
+    "text": "Bit fields shall only be defined to be of type unsigned int or signed int",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "6.5": {
+    "text": "Bit fields of signed type shall be at least 2 bits long",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "7.1": {
+    "text": "Octal constants (other than zero) and octal escape sequences shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.1": {
+    "text": "Functions shall have prototype declarations and the prototype shall be visible at both the function definition and call",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.2": {
+    "text": "Whenever an object or function is declared or defined, its type shall be explicitly stated",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.3": {
+    "text": "For each function parameter the type given in the declaration and definition shall be identical, and the return types shall also be identical",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.4": {
+    "text": "If objects or functions are declared more than once their types shall be compatible",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.5": {
+    "text": "There shall be no definitions of objects or functions in a header file",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.6": {
+    "text": "Functions shall be declared at file scope",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.7": {
+    "text": "Objects shall be defined at block scope if they are only accessed from within a single function",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.8": {
+    "text": "An external object or function shall be declared in one and only one file",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.9": {
+    "text": "An identifier with external linkage shall have exactly one external definition",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.10": {
+    "text": "All declarations and definitions of objects or functions at file scope shall have internal linkage unless external linkage is required",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.11": {
+    "text": "The static storage class specifier shall be used in definitions and declarations of objects and functions that have internal linkage",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "8.12": {
+    "text": "When an array is declared with external linkage, its size shall be stated explicitly or defined implicitly by initialisation",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "9.1": {
+    "text": "All automatic variables shall have been assigned a value before being used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "9.2": {
+    "text": "Braces shall be used to indicate and match the structure in the non-zero initialisation of arrays and structures",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "9.3": {
+    "text": "In an enumerator list, the '=' construct shall not be used to explicitly initialise members other than the first, unless all items are explicitly initialised",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "10.1": {
+    "text": "The value of an expression of integer type shall not be implicitly converted to a different underlying type if: a) it is not a conversion to a wider integer type of the same signedness, or b) the expression is complex, or c) the expression is not constant and is a function argument, or d) the expression is not constant and is a return expression",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "10.2": {
+    "text": "The value of an expression of floating type shall not be implicitly converted to a different type if: a) it is not a conversion to a wider floating type, or b) the expression is complex, or c) the expression is a function argument, or d) the expression is a return expression",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "10.3": {
+    "text": "The value of a complex expression of integer type shall only be cast to a type of the same signedness that is no wider than the underlying type of the expression",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "10.4": {
+    "text": "The value of a complex expression of floating type shall only be cast to a floating type that is narrower or of the same size",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "10.5": {
+    "text": "If the bitwise operators ~ and << are applied to an operand of underlying type unsigned char or unsigned short, the result shall be immediately cast to the underlying type of the operand",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "10.6": {
+    "text": "A \"U\" suffix shall be applied to all constants of unsigned type",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "11.1": {
+    "text": "Conversions shall not be performed between a pointer to a function and any type other than an integral type",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "11.2": {
+    "text": "Conversions shall not be performed between a pointer to object and any type other than an integral type, another pointer to object type or a pointer to void",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "11.3": {
+    "text": "A cast should not be performed between a pointer type and an integral type",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "11.4": {
+    "text": "A cast should not be performed between a pointer to object type and a different pointer to object type",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "11.5": {
+    "text": "A cast shall not be performed that removes any const or volatile qualification from the type addressed by a pointer",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.1": {
+    "text": "Limited dependence should be placed on C's operator precedence rules in expressions",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.2": {
+    "text": "The value of an expression shall be the same under any order of evaluation that the standard permits",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.3": {
+    "text": "The sizeof operator shall not be used on expressions that contain side effects",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.4": {
+    "text": "The right hand operand of a logical && or || operator shall not contain side effects",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.5": {
+    "text": "The operands of a logical && or || shall be primary-expressions",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.6": {
+    "text": "The operands of logical operators (&&, || and !) should be effectively Boolean. Expressions that are effectively Boolean should not be used as operands to operators other than (&&, ||, !, =, ==, != and ?:)",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.7": {
+    "text": "Bitwise operators shall not be applied to operands whose underlying type is signed",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.8": {
+    "text": "The right hand operand of a shift operator shall lie between zero and one less than the width in bits of the underlying type of the left hand operand",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.9": {
+    "text": "The unary minus operator shall not be applied to an expression whose underlying type is unsigned",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.10": {
+    "text": "The comma operator shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.11": {
+    "text": "Evaluation of constant unsigned integer expressions should not lead to wrap-around",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.12": {
+    "text": "The underlying bit representations of floating-point values shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "12.13": {
+    "text": "The increment (++) and decrement (--) operators should not be mixed with other operators in an expression",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "13.1": {
+    "text": "Assignment operators shall not be used in expressions that yield a Boolean value",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "13.2": {
+    "text": "Tests of a value against zero should be made explicit, unless the operand is effectively Boolean",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "13.3": {
+    "text": "Floating-point expressions shall not be tested for equality or inequality",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "13.4": {
+    "text": "The controlling expression of a for statement shall not contain any objects of floating type",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "13.5": {
+    "text": "The three expressions of a for statement shall be concerned only with loop control",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "13.6": {
+    "text": "Numeric variables being used within a for loop for iteration counting shall not be modified in the body of the loop",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "13.7": {
+    "text": "Boolean operations whose results are invariant shall not be permitted",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.1": {
+    "text": "There shall be no unreachable code",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.2": {
+    "text": "All non-null statements shall either (i) have at least one side effect however executed, or (ii) cause control flow to change",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.3": {
+    "text": "Before preprocessing, a null statement shall only occur on a line by itself; it may be followed by a comment provided that the first character following the null statement is a white-space character",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.4": {
+    "text": "The goto statement shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.5": {
+    "text": "The continue statement shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.6": {
+    "text": "For any iteration statement there shall be at most one break statement used for loop termination",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.7": {
+    "text": "A function shall have a single point of exit at the end of the function",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.8": {
+    "text": "The statement forming the body of a switch, while, do ... while or for statement shall be a compound statement",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.9": {
+    "text": "An if (expression) construct shall be followed by a compound statement. The else keyword shall be followed by either a compound statement, or another if statement",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "14.10": {
+    "text": "All if ... else if constructs shall be terminated with an else clause",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "15.0": {
+    "text": "The MISRA C switch syntax shall be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "15.1": {
+    "text": "A switch label shall only be used when the most closely-enclosing compound statement is the body of a switch statement",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "15.2": {
+    "text": "An unconditional break statement shall terminate every non-empty switch clause",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "15.3": {
+    "text": "The final clause of a switch statement shall be the default clause",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "15.4": {
+    "text": "A switch expression shall not represent a value that is effectively Boolean",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "15.5": {
+    "text": "Every switch statement shall have at least one case clause",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.1": {
+    "text": "Functions shall not be defined with a variable number of arguments",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.2": {
+    "text": "Functions shall not call themselves, either directly or indirectly",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.3": {
+    "text": "Identifiers shall be given for all of the parameters in a function prototype declaration",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.4": {
+    "text": "The identifiers used in the declaration and definition of a function shall be identical",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.5": {
+    "text": "Functions with no parameters shall be declared and defined with the parameter list void",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.6": {
+    "text": "The number of arguments passed to a function shall match the number of parameters",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.7": {
+    "text": "A pointer parameter in a function prototype should be declared as pointer to const if the pointer is not used to modify the addressed object",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.8": {
+    "text": "All exit paths from a function with non-void return type shall have an explicit return statement with an expression",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.9": {
+    "text": "A function identifier shall only be used with either a preceding &, or with a parenthesised parameter list, which may be empty",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "16.10": {
+    "text": "If a function returns error information, then that error information shall be tested",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "17.1": {
+    "text": "Pointer arithmetic shall only be applied to pointers that address an array or array element",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "17.2": {
+    "text": "Pointer subtraction shall only be applied to pointers that address elements of the same array",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "17.3": {
+    "text": ">, >=, <, <= shall not be applied to pointer types except where they point to the same array",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "17.4": {
+    "text": "Array indexing shall be the only allowed form of pointer arithmetic",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "17.5": {
+    "text": "The declaration of objects should contain no more than 2 levels of pointer indirection",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "17.6": {
+    "text": "The address of an object with automatic storage shall not be assigned to another object that may persist after the first object has ceased to exist",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "18.1": {
+    "text": "All structure and union types shall be complete at the end of a translation unit",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "18.2": {
+    "text": "An object shall not be assigned to an overlapping object",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "18.3": {
+    "text": "An area of memory shall not be reused for unrelated purposes",
+    "category": "Required",
+    "decidable": false,
+    "statically_enforceable": false
+   },
+   "18.4": {
+    "text": "Unions shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.1": {
+    "text": "#include statements in a file should only be preceded by other preprocessor directives or comments",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.2": {
+    "text": "Non-standard characters should not occur in header file names in #include directives",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.3": {
+    "text": "The #include directive shall be followed by either a <filename> or \"filename\" sequence",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.4": {
+    "text": "C macros shall only expand to a braced initialiser, a constant, a string literal, a parenthesised expression, a type qualifier, a storage class specifier, or a do-while-zero construct",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.5": {
+    "text": "Macros shall not be #define'd or #undef'd within a block",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.6": {
+    "text": "#undef shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.7": {
+    "text": "A function should be used in preference to a function-like macro",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.8": {
+    "text": "A function-like macro shall not be invoked without all of its arguments",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.9": {
+    "text": "Arguments to a function-like macro shall not contain tokens that look like preprocessing directives",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.10": {
+    "text": "In the definition of a function-like macro each instance of a parameter shall be enclosed in parentheses unless it is used as the operand of # or ##",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.11": {
+    "text": "All macro identifiers in preprocessor directives shall be defined before use, except in #ifdef and #ifndef preprocessor directives and the defined() operator",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.12": {
+    "text": "There shall be at most one occurrence of the # or ## preprocessor operators in a single macro definition",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.13": {
+    "text": "The # and ## preprocessor operators should not be used",
+    "category": "Advisory",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.14": {
+    "text": "The defined preprocessor operator shall only be used in one of the two standard forms",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.15": {
+    "text": "Precautions shall be taken in order to prevent the contents of a header file being included twice",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.16": {
+    "text": "Preprocessing directives shall be syntactically meaningful even when excluded by the preprocessor",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "19.17": {
+    "text": "All #else, #elif and #endif preprocessor directives shall reside in the same file as the #if or #ifdef directive to which they are related",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.1": {
+    "text": "Reserved identifiers, macros and functions in the standard library, shall not be defined, redefined or undefined",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.2": {
+    "text": "The names of standard library macros, objects and functions shall not be reused",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.3": {
+    "text": "The validity of values passed to library functions shall be checked",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.4": {
+    "text": "Dynamic heap memory allocation shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.5": {
+    "text": "The error indicator errno shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.6": {
+    "text": "The macro offsetof, in library <stddef.h>, shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.7": {
+    "text": "The setjmp macro and the longjmp function shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.8": {
+    "text": "The signal handling facilities of <signal.h> shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.9": {
+    "text": "The input/output library <stdio.h> shall not be used in production code",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.10": {
+    "text": "The library functions atof, atoi and atol from library <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.11": {
+    "text": "The library functions abort, exit, getenv and system from library <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "20.12": {
+    "text": "The time handling functions of library <time.h> shall not be used",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   },
+   "21.1": {
+    "text": "Minimisation of run-time failures shall be ensured by the use of at least one of (a) static analysis tools/techniques; (b) dynamic analysis tools/techniques; (c) explicit coding of checks to handle run-time faults",
+    "category": "Required",
+    "decidable": true,
+    "statically_enforceable": true
+   }
+  },
+  "directives": {}
+ },
+ "2023": {
+  "rules": {
+   "1.1": {
+    "text": "The program shall contain no violations of the standard C syntax and constraints, and shall not exceed the implementation's translation limits",
+    "category": "Required",
+    "decidable": true
+   },
+   "1.2": {
+    "text": "Language extensions should not be used",
+    "category": "Advisory",
+    "decidable": false
+   },
+   "1.3": {
+    "text": "There shall be no occurrence of undefined or critical unspecified behaviour",
+    "category": "Required",
+    "decidable": false
+   },
+   "1.4": {
+    "text": "Emergent language features shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "1.5": {
+    "text": "Obsolescent language features shall not be used",
+    "category": "Required",
+    "decidable": false
+   },
+   "2.1": {
+    "text": "A project shall not contain unreachable code",
+    "category": "Required",
+    "decidable": false
+   },
+   "2.2": {
+    "text": "A project shall not contain dead code",
+    "category": "Required",
+    "decidable": false
+   },
+   "2.3": {
+    "text": "A project should not contain unused type declarations",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.4": {
+    "text": "A project should not contain unused tag declarations",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.5": {
+    "text": "A project should not contain unused macro definitions",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.6": {
+    "text": "A function should not contain unused label declarations",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.7": {
+    "text": "A function should not contain unused parameters",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.8": {
+    "text": "A project should not contain unused object definitions",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "3.1": {
+    "text": "The character sequences /* and // shall not be used within a comment",
+    "category": "Required",
+    "decidable": true
+   },
+   "3.2": {
+    "text": "Line-splicing shall not be used in // comments",
+    "category": "Required",
+    "decidable": true
+   },
+   "4.1": {
+    "text": "Octal and hexadecimal escape sequences shall be terminated",
+    "category": "Required",
+    "decidable": true
+   },
+   "4.2": {
+    "text": "Trigraphs should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "5.1": {
+    "text": "External identifiers shall be distinct",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.2": {
+    "text": "Identifiers declared in the same scope and name space shall be distinct",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.3": {
+    "text": "An identifier declared in an inner scope shall not hide an identifier declared in an outer scope",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.4": {
+    "text": "Macro identifiers shall be distinct",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.5": {
+    "text": "Identifiers shall be distinct from macro names",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.6": {
+    "text": "A typedef name shall be a unique identifier",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.7": {
+    "text": "A tag name shall be a unique identifier",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.8": {
+    "text": "Identifiers that define objects or functions with external linkage shall be unique",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.9": {
+    "text": "Identifiers that define objects or functions with internal linkage should be unique",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "6.1": {
+    "text": "Bit-fields shall only be declared with an appropriate type",
+    "category": "Required",
+    "decidable": true
+   },
+   "6.2": {
+    "text": "Single-bit named bit fields shall not be of a signed type",
+    "category": "Required",
+    "decidable": true
+   },
+   "6.3": {
+    "text": "A bit field shall not be declared as a member of a union",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.1": {
+    "text": "Octal constants shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.2": {
+    "text": "A \"u\" or \"U\" suffix shall be applied to all integer constants that are represented in an unsigned type",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.3": {
+    "text": "The lowercase character \"l\" shall not be used in a literal suffix",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.4": {
+    "text": "A string literal shall not be assigned to an object unless the object's type is \"pointer to const-qualified char\"",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.5": {
+    "text": "The argument of an integer-constant macro shall have an appropriate form",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "7.6": {
+    "text": "The small integer variants of the minimum-width integer constant macros shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.1": {
+    "text": "Types shall be explicitly specified",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.2": {
+    "text": "Function types shall be in prototype form with named parameters",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.3": {
+    "text": "All declarations of an object or function shall use the same names and type qualifiers",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.4": {
+    "text": "A compatible declaration shall be visible when an object or function with external linkage is defined",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.5": {
+    "text": "An external object or function shall be declared once in one and only one file",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.6": {
+    "text": "An identifier with external linkage shall have exactly one external definition",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.7": {
+    "text": "Functions and objects should not be defined with external linkage if they are referenced in only one translation unit",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "8.8": {
+    "text": "The static storage class specifier shall be used in all declarations of objects and functions that have internal linkage",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.9": {
+    "text": "An object should be declared at block scope if its identifier only appears in a single function",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "8.10": {
+    "text": "An inline function shall be declared with the static storage class",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.11": {
+    "text": "When an array with external linkage is declared, its size should be explicitly specified",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "8.12": {
+    "text": "Within an enumerator list, the value of an implicitly-specified enumeration constant shall be unique",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.13": {
+    "text": "A pointer should point to a const-qualified type whenever possible",
+    "category": "Advisory",
+    "decidable": false
+   },
+   "8.14": {
+    "text": "The restrict type qualifier shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.15": {
+    "text": "All declarations of an object with an explicit alignment specification shall specify the same alignment",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.16": {
+    "text": "The alignment specification of zero should not appear in an object declaration",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "8.17": {
+    "text": "At most one explicit alignment specifier should appear in an object declaration",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "9.1": {
+    "text": "The value of an object with automatic storage duration shall not be read before it has been set",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "9.2": {
+    "text": "The initializer for an aggregate or union shall be enclosed in braces",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.3": {
+    "text": "Arrays shall not be partially initialized",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.4": {
+    "text": "An element of an object shall not be initialized more than once",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.5": {
+    "text": "Where designated initializers are used to initialize an array object the size of the array shall be specified explicitly",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.6": {
+    "text": "An initializer using chained designators shall not contain initializers without designators",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.7": {
+    "text": "Atomic objects shall be appropriately initialized before being accessed",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "10.1": {
+    "text": "Operands shall not be of an inappropriate essential type",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.2": {
+    "text": "Expressions of essentially character type shall not be used inappropriately in addition and subtraction operations",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.3": {
+    "text": "The value of an expression shall not be assigned to an object with a narrower essential type or of a different essential type category",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.4": {
+    "text": "Both operands of an operator in which the usual arithmetic conversions are performed shall have the same essential type category",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.5": {
+    "text": "The value of an expression should not be cast to an inappropriate essential type",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "10.6": {
+    "text": "The value of a composite expression shall not be assigned to an object with wider essential type",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.7": {
+    "text": "If a composite expression is used as one operand of an operator in which the usual arithmetic conversions are performed then the other operand shall not have wider essential type",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.8": {
+    "text": "The value of a composite expression shall not be cast to a different essential type category or a wider essential type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.1": {
+    "text": "Conversions shall not be performed between a pointer to a function and any other type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.2": {
+    "text": "Conversions shall not be performed between a pointer to an incomplete type and any other type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.3": {
+    "text": "A conversion shall not be performed between a pointer to object type and a pointer to a different object type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.4": {
+    "text": "A conversion should not be performed between a pointer to object and an integer type",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "11.5": {
+    "text": "A conversion should not be performed from pointer to void into pointer to object",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "11.6": {
+    "text": "A cast shall not be performed between pointer to void and an arithmetic type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.7": {
+    "text": "A cast shall not be performed between pointer to object and a non-integer arithmetic type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.8": {
+    "text": "A cast shall not remove any const or volatile qualification from the type pointed to by a pointer",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.9": {
+    "text": "The macro NULL shall be the only permitted form of integer null pointer constant",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.10": {
+    "text": "The _Atomic qualifier shall not be applied to the incomplete type void",
+    "category": "Required",
+    "decidable": true
+   },
+   "12.1": {
+    "text": "The precedence of operators within expressions should be made explicit",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "12.2": {
+    "text": "The right hand operand of a shift operator shall lie in the range zero to one less than the width in bits of the essential type of the left hand operand",
+    "category": "Required",
+    "decidable": false
+   },
+   "12.3": {
+    "text": "The comma operator should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "12.4": {
+    "text": "Evaluation of constant expressions should not lead to unsigned integer wrap-around",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "12.5": {
+    "text": "The sizeof operator shall not have an operand which is a function parameter declared as 'array of type'",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "12.6": {
+    "text": "Structure and union members of atomic objects shall not be directly accessed",
+    "category": "Required",
+    "decidable": true
+   },
+   "13.1": {
+    "text": "Initializer lists shall not contain persistent side-effects",
+    "category": "Required",
+    "decidable": false
+   },
+   "13.2": {
+    "text": "The value of an expression and its persistent side-effects shall be the same under all permitted evaluation orders and shall be independent from thread interleaving",
+    "category": "Required",
+    "decidable": false
+   },
+   "13.3": {
+    "text": "A full expression containing an increment (++) or decrement (--) operator should have no other potential side effects other than that caused by the increment or decrement operator",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "13.4": {
+    "text": "The result of an assignment operator should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "13.5": {
+    "text": "The right hand operand of a logical && or || operator shall not contain persistent side effects",
+    "category": "Required",
+    "decidable": false
+   },
+   "13.6": {
+    "text": "The operand of the sizeof operator shall not contain any expression which has potential side-effects",
+    "category": "Required",
+    "decidable": true
+   },
+   "14.1": {
+    "text": "A loop counter shall not have essentially floating type",
+    "category": "Required",
+    "decidable": false
+   },
+   "14.2": {
+    "text": "A for loop shall be well-formed",
+    "category": "Required",
+    "decidable": false
+   },
+   "14.3": {
+    "text": "Controlling expressions shall not be invariant",
+    "category": "Required",
+    "decidable": false
+   },
+   "14.4": {
+    "text": "The controlling expression of an if-statement and the controlling expression of an iteration-statement shall have essentially Boolean type",
+    "category": "Required",
+    "decidable": true
+   },
+   "15.1": {
+    "text": "The goto statement should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "15.2": {
+    "text": "The goto statement shall jump to a label declared later in the same function",
+    "category": "Required",
+    "decidable": true
+   },
+   "15.3": {
+    "text": "Any label referenced by a goto statement shall be declared in the same block, or in any block enclosing the goto statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "15.4": {
+    "text": "There should be no more than one break or goto statement used to terminate any iteration statement",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "15.5": {
+    "text": "A function should have a single point of exit at the end",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "15.6": {
+    "text": "The body of an iteration-statement or a selection-statement shall be a compound-statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "15.7": {
+    "text": "All if ... else if constructs shall be terminated with an else statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.1": {
+    "text": "All switch statements shall be well-formed",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.2": {
+    "text": "A switch label shall only be used when the most closely-enclosing compound statement is the body of a switch statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.3": {
+    "text": "An unconditional break statement shall terminate every switch-clause",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.4": {
+    "text": "Every switch statement shall have a default label",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.5": {
+    "text": "A default label shall appear as either the first or the last switch label of a switch statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.6": {
+    "text": "Every switch statement shall have at least two switch-clauses",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.7": {
+    "text": "A switch-expression shall not have essentially Boolean type",
+    "category": "Required",
+    "decidable": true
+   },
+   "17.1": {
+    "text": "The standard header file <stdarg.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "17.2": {
+    "text": "Functions shall not call themselves, either directly or indirectly",
+    "category": "Required",
+    "decidable": false
+   },
+   "17.3": {
+    "text": "A function shall not be declared implicitly",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "17.4": {
+    "text": "All exit paths from a function with non-void return type shall have an explicit return statement with an expression",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "17.5": {
+    "text": "The function argument corresponding to a parameter declared to have an array type shall have an appropriate number of elements",
+    "category": "Required",
+    "decidable": false
+   },
+   "17.6": {
+    "text": "The declaration of an array parameter shall not contain the static keyword between the [ ]",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "17.7": {
+    "text": "The value returned by a function having non-void return type shall be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "17.8": {
+    "text": "A function parameter should not be modified",
+    "category": "Advisory",
+    "decidable": false
+   },
+   "17.9": {
+    "text": "A function declared with a _Noreturn function specifier shall not return to its caller",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "17.10": {
+    "text": "A function declared with a _Noreturn function specifier shall have void return type",
+    "category": "Required",
+    "decidable": true
+   },
+   "17.11": {
+    "text": "A function that never returns should be declared with a _Noreturn function specifier",
+    "category": "Advisory",
+    "decidable": false
+   },
+   "17.12": {
+    "text": "A function identifier should only be used with either a preceding &, or with a parenthesised parameter list",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "17.13": {
+    "text": "A function type shall not be type qualified",
+    "category": "Required",
+    "decidable": true
+   },
+   "18.1": {
+    "text": "A pointer resulting from arithmetic on a pointer operand shall address an element of the same array as that pointer operand",
+    "category": "Required",
+    "decidable": false
+   },
+   "18.2": {
+    "text": "Subtraction between pointers shall only be applied to pointers that address elements of the same array",
+    "category": "Required",
+    "decidable": false
+   },
+   "18.3": {
+    "text": "The relational operators >, >=, < and <= shall not be applied to expressions of pointer type except where they point into the same object",
+    "category": "Required",
+    "decidable": false
+   },
+   "18.4": {
+    "text": "The +, -, += and -= operators should not be applied to an expression of pointer type",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "18.5": {
+    "text": "Declarations should contain no more than two levels of pointer nesting",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "18.6": {
+    "text": "The address of an object with automatic or thread-local storage shall not be copied to another object that persists after the first object has ceased to exist",
+    "category": "Required",
+    "decidable": false
+   },
+   "18.7": {
+    "text": "Flexible array members shall not be declared",
+    "category": "Required",
+    "decidable": true
+   },
+   "18.8": {
+    "text": "Variable-length arrays shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "18.9": {
+    "text": "An object with temporary lifetime shall not undergo array-to-pointer conversion",
+    "category": "Required",
+    "decidable": true
+   },
+   "18.10": {
+    "text": "Pointers to variably-modified array types shall not be used",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "19.1": {
+    "text": "An object shall not be assigned or copied to an overlapping object",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "19.2": {
+    "text": "The union keyword should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "20.1": {
+    "text": "#include directives should only be preceded by preprocessor directives or comments",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "20.2": {
+    "text": "The ', \" or \\ characters and the /* or // character sequences shall not occur in a header file name",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.3": {
+    "text": "The #include directive shall be followed by either a <filename> or \"filename\" sequence",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.4": {
+    "text": "A macro shall not be defined with the same name as a keyword",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.5": {
+    "text": "#undef should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "20.6": {
+    "text": "Tokens that look like a preprocessing directive shall not occur within a macro argument",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.7": {
+    "text": "Expressions resulting from the expansion of macro parameters shall be enclosed in parentheses",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.8": {
+    "text": "The controlling expression of a #if or #elif preprocessing directive shall evaluate to 0 or 1",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.9": {
+    "text": "All identifiers used in the controlling expression of #if or #elif preprocessing directives shall be #define'd before evaluation",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.10": {
+    "text": "The # and ## preprocessor operators should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "20.11": {
+    "text": "A macro parameter immediately following a # operator shall not immediately be followed by a ## operator",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.12": {
+    "text": "A macro parameter used as an operand to the # or ## operators, which is itself subject to further macro replacement, shall only be used as an operand to these operators",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.13": {
+    "text": "A line whose first token is # shall be a valid preprocessing directive",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.14": {
+    "text": "All #else, #elif and #endif preprocessor directives shall reside in the same file as the #if, #ifdef or #ifndef directive to which they are related",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.1": {
+    "text": "#define and #undef shall not be used on a reserved identifier or reserved macro name",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.2": {
+    "text": "A reserved identifier or reserved macro name shall not be declared",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.3": {
+    "text": "The memory allocation and deallocation functions of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.4": {
+    "text": "The standard header file <setjmp.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.5": {
+    "text": "The standard header file <signal.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.6": {
+    "text": "The Standard Library input/output functions shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.7": {
+    "text": "The Standard Library functions atof, atoi, atol and atoll of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.8": {
+    "text": "The Standard Library functions abort, exit, getenv and system of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.9": {
+    "text": "The Standard Library functions bsearch and qsort of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.10": {
+    "text": "The Standard Library time and date functions shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.11": {
+    "text": "The standard header file <tgmath.h> should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "21.12": {
+    "text": "The standard header file <fenv.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.13": {
+    "text": "Any value passed to a function in <ctype.h> shall be representable as an unsigned char or be the value EOF",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.14": {
+    "text": "The Standard Library function memcmp shall not be used to compare null terminated strings",
+    "category": "Required",
+    "decidable": false
+   },
+   "21.15": {
+    "text": "The pointer arguments to the Standard Library functions memcpy, memmove and memcmp shall be pointers to qualified or unqualified versions of compatible types",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.16": {
+    "text": "The pointer arguments to the Standard Library function memcmp shall point to either a pointer type, an essentially signed type, an essentially unsigned type, an essentially Boolean type or an essentially enum type",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.17": {
+    "text": "Use of the string handling functions from <string.h> shall not result in accesses beyond the bounds of the objects referenced by their pointer parameters",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.18": {
+    "text": "The size_t argument passed to any function in <string.h> shall have an appropriate value",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.19": {
+    "text": "The pointers returned by the Standard Library functions localeconv, getenv, setlocale or strerror shall only be used as if they have pointer to const-qualified type",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.20": {
+    "text": "The pointer returned by the Standard Library functions asctime, ctime, gmtime, localtime, localeconv, getenv, setlocale, or strerror shall not be used following a subsequent call to the same function",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.21": {
+    "text": "The Standard Library system of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.22": {
+    "text": "All operand arguments to any type-generic macros declared in <tgmath.h> shall have an appropriate essential type",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "21.23": {
+    "text": "All operand arguments to any multi-argument type-generic macros declared in <tgmath.h> shall have the same standard type",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.24": {
+    "text": "The random number generator functions of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.25": {
+    "text": "All memory synchronization operations shall be executed in sequentially consistent order",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.26": {
+    "text": "The Standard Library function mtx_timedlock() shall only be invoked on mutex objects of appropriate mutex type",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.1": {
+    "text": "All resources obtained dynamically by means of Standard Library functions shall be explicitly released",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.2": {
+    "text": "A block of memory shall only be freed if it was allocated by means of a Standard Library function",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.3": {
+    "text": "The same file shall not be open for read and write access at the same time on different streams",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.4": {
+    "text": "There shall be no attempt to write to a stream which has been opened as read-only",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.5": {
+    "text": "A pointer to a FILE object shall not be dereferenced",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.6": {
+    "text": "The value of a pointer to a FILE shall not be used after the associated stream has been closed",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.7": {
+    "text": "The macro EOF shall only be compared with the unmodified return value from any Standard Library function capable of returning EOF",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.8": {
+    "text": "The value of errno shall be set to zero prior to a call to an errno-setting-function",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.9": {
+    "text": "The value of errno shall be tested against zero after calling an errno-setting-function",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.10": {
+    "text": "The value of errno shall only be tested when the last function to be called was an errno-setting-function",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.11": {
+    "text": "A thread that was previously either joined or detached shall not be subsequently joined nor detached",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.12": {
+    "text": "Thread objects, thread synchronization objects, and thread-specific storage pointers shall only be accessed by the appropriate Standard Library functions",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.13": {
+    "text": "Thread objects, thread synchronization objects and thread-specific storage pointers shall have appropriate storage duration",
+    "category": "Required",
+    "decidable": true
+   },
+   "22.14": {
+    "text": "Thread synchronization objects shall be initialized before being accessed",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.15": {
+    "text": "Thread synchronization objects and thread-specific storage pointers shall not be destroyed until after all threads accessing them have terminated",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.16": {
+    "text": "All mutex objects locked by a thread shall be explicitly unlocked by the same thread",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.17": {
+    "text": "No thread shall unlock a mutex or call cnd_wait() or cnd_timedwait() for a mutex it has not locked before",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.18": {
+    "text": "Non-recursive mutexes shall not be recursively locked",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.19": {
+    "text": "A condition variable shall be associated with at most one mutex object",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.20": {
+    "text": "Thread-specific storage pointers shall be created before being accessed",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "23.1": {
+    "text": "A generic selection should only be expanded from a macro",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "23.2": {
+    "text": "A generic selection that is not expanded from a macro shall not contain potential side effects in the controlling expression",
+    "category": "Required",
+    "decidable": true
+   },
+   "23.3": {
+    "text": "A generic selection should contain at least one non-default association",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "23.4": {
+    "text": "A generic association shall list an appropriate type",
+    "category": "Required",
+    "decidable": true
+   },
+   "23.5": {
+    "text": "A generic selection should not depend on implicit pointer type conversion",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "23.6": {
+    "text": "The controlling expression of a generic selection shall have an essential type that matches its standard type",
+    "category": "Required",
+    "decidable": true
+   },
+   "23.7": {
+    "text": "A generic selection that is expanded from a macro should evaluate its argument only once",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "23.8": {
+    "text": "A default association shall appear as either the first or the last association of a generic selection",
+    "category": "Required",
+    "decidable": true
+   }
+  },
+  "directives": {
+   "1.1": {
+    "text": "Any implementation-defined behaviour on which the output of the program depends shall be documented and understood",
+    "tool_support": "Assisted"
+   },
+   "2.1": {
+    "text": "All source files shall compile without any compilation errors",
+    "tool_support": "Unassisted"
+   },
+   "3.1": {
+    "text": "All code shall be traceable to documented requirements",
+    "tool_support": "Unassisted"
+   },
+   "4.1": {
+    "text": "Run-time failures shall be minimized",
+    "tool_support": "Assisted"
+   },
+   "4.2": {
+    "text": "All usage of assembly language should be documented",
+    "tool_support": "Assisted"
+   },
+   "4.3": {
+    "text": "Assembly language shall be encapsulated and isolated",
+    "tool_support": "Assisted"
+   },
+   "4.4": {
+    "text": "Sections of code should not be \"commented out\"",
+    "tool_support": "Assisted"
+   },
+   "4.5": {
+    "text": "Identifiers in the same name space with overlapping visibility should be typographically unambiguous",
+    "tool_support": "Assisted"
+   },
+   "4.6": {
+    "text": "typedefs that indicate size and signedness should be used in place of the basic numerical types",
+    "tool_support": "Assisted"
+   },
+   "4.7": {
+    "text": "If a function returns error information, then that error information shall be tested",
+    "tool_support": "Assisted"
+   },
+   "4.8": {
+    "text": "If a pointer to a structure or union is never dereferenced within a translation unit, then the implementation of the object should be hidden",
+    "tool_support": "Assisted"
+   },
+   "4.9": {
+    "text": "A function should be used in preference to a function-like macro where they are interchangeable",
+    "tool_support": "Assisted"
+   },
+   "4.10": {
+    "text": "Precautions shall be taken in order to prevent the contents of a header file being included more than once",
+    "tool_support": "Assisted"
+   },
+   "4.11": {
+    "text": "The validity of values passed to library functions shall be checked",
+    "tool_support": "Unassisted"
+   },
+   "4.12": {
+    "text": "Dynamic memory allocation shall not be used",
+    "tool_support": "Assisted"
+   },
+   "4.13": {
+    "text": "Functions which are designed to provide operations on a resource should be called in an appropriate sequence",
+    "tool_support": "Assisted"
+   },
+   "4.14": {
+    "text": "The validity of values received from external sources shall be checked",
+    "tool_support": "Assisted"
+   },
+   "4.15": {
+    "text": "Evaluation of floating-point expressions shall not lead to the undetected generation of infinities and NaNs",
+    "tool_support": "Unassisted"
+   },
+   "5.1": {
+    "text": "There shall be no data races between threads",
+    "tool_support": "Assisted"
+   },
+   "5.2": {
+    "text": "There shall be no deadlocks between threads",
+    "tool_support": "Assisted"
+   },
+   "5.3": {
+    "text": "There shall be no dynamic thread creation",
+    "tool_support": "Unassisted"
+   }
+  }
+ },
+ "2025": {
+  "rules": {
+   "1.1": {
+    "text": "The program shall contain no violations of the standard C syntax and constraints, and shall not exceed the implementation's translation limits",
+    "category": "Required",
+    "decidable": true
+   },
+   "1.3": {
+    "text": "There shall be no occurrence of undefined or critical unspecified behaviour",
+    "category": "Required",
+    "decidable": false
+   },
+   "1.4": {
+    "text": "Emergent language features shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "1.5": {
+    "text": "Obsolescent language features shall not be used",
+    "category": "Required",
+    "decidable": false
+   },
+   "2.1": {
+    "text": "A project shall not contain unreachable code",
+    "category": "Required",
+    "decidable": false
+   },
+   "2.2": {
+    "text": "A project shall not contain dead code",
+    "category": "Required",
+    "decidable": false
+   },
+   "2.3": {
+    "text": "A project should not contain unused type declarations",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.4": {
+    "text": "A project should not contain unused tag declarations",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.5": {
+    "text": "A project should not contain unused macro definitions",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.6": {
+    "text": "A function should not contain unused label declarations",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.7": {
+    "text": "A function should not contain unused parameters",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "2.8": {
+    "text": "A project should not contain unused object definitions",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "3.1": {
+    "text": "The character sequences /* and // shall not be used within a comment",
+    "category": "Required",
+    "decidable": true
+   },
+   "3.2": {
+    "text": "Line-splicing shall not be used in // comments",
+    "category": "Required",
+    "decidable": true
+   },
+   "4.1": {
+    "text": "Octal and hexadecimal escape sequences shall be terminated",
+    "category": "Required",
+    "decidable": true
+   },
+   "4.2": {
+    "text": "Trigraphs should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "5.1": {
+    "text": "External identifiers shall be distinct",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.2": {
+    "text": "Identifiers declared in the same scope and name space shall be distinct",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.3": {
+    "text": "An identifier declared in an inner scope shall not hide an identifier declared in an outer scope",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.4": {
+    "text": "Macro identifiers shall be distinct",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.5": {
+    "text": "Identifiers shall be distinct from macro names",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.6": {
+    "text": "A typedef name shall be a unique identifier",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.7": {
+    "text": "A tag name shall be a unique identifier",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.8": {
+    "text": "Identifiers that define objects or functions with external linkage shall be unique",
+    "category": "Required",
+    "decidable": true
+   },
+   "5.9": {
+    "text": "Identifiers that define objects or functions with internal linkage should be unique",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "5.10": {
+    "text": "A reserved identifier or reserved macro name shall not be declared",
+    "category": "Required",
+    "decidable": true,
+    "renumbered_from": "21.2"
+   },
+   "6.1": {
+    "text": "Bit-fields shall only be declared with an appropriate type",
+    "category": "Required",
+    "decidable": true
+   },
+   "6.2": {
+    "text": "Single-bit named bit fields shall not be of a signed type",
+    "category": "Required",
+    "decidable": true
+   },
+   "6.3": {
+    "text": "A bit field shall not be declared as a member of a union",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.1": {
+    "text": "Octal constants shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.2": {
+    "text": "A \"u\" or \"U\" suffix shall be applied to all integer constants that are represented in an unsigned type",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.3": {
+    "text": "The lowercase character \"l\" shall not be used in a literal suffix",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.4": {
+    "text": "A string literal shall not be assigned to an object unless the object's type is \"pointer to const-qualified char\"",
+    "category": "Required",
+    "decidable": true
+   },
+   "7.5": {
+    "text": "The argument of an integer-constant macro shall have an appropriate form",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "7.6": {
+    "text": "The small integer variants of the minimum-width integer constant macros shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.1": {
+    "text": "Types shall be explicitly specified",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.2": {
+    "text": "Function types shall be in prototype form with named parameters",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.3": {
+    "text": "All declarations of an object or function shall use the same names and type qualifiers",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.4": {
+    "text": "A compatible declaration shall be visible when an object or function with external linkage is defined",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.5": {
+    "text": "An external object or function shall be declared once in one and only one file",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.6": {
+    "text": "An identifier with external linkage shall have exactly one external definition",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.7": {
+    "text": "Functions and objects should not be defined with external linkage if they are referenced in only one translation unit",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "8.8": {
+    "text": "The static storage class specifier shall be used in all declarations of objects and functions that have internal linkage",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.9": {
+    "text": "An object should be declared at block scope if its identifier only appears in a single function",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "8.10": {
+    "text": "An inline function shall be declared with the static storage class",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.11": {
+    "text": "When an array with external linkage is declared, its size should be explicitly specified",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "8.12": {
+    "text": "Within an enumerator list, the value of an implicitly-specified enumeration constant shall be unique",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.13": {
+    "text": "A pointer should point to a const-qualified type whenever possible",
+    "category": "Advisory",
+    "decidable": false
+   },
+   "8.14": {
+    "text": "The restrict type qualifier shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.15": {
+    "text": "All declarations of an object with an explicit alignment specification shall specify the same alignment",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.16": {
+    "text": "The alignment specification of zero should not appear in an object declaration",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "8.17": {
+    "text": "At most one explicit alignment specifier should appear in an object declaration",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "8.18": {
+    "text": "There shall be no tentative definitions in a header file",
+    "category": "Required",
+    "decidable": true
+   },
+   "8.19": {
+    "text": "There should be no external declarations in a source file",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "9.1": {
+    "text": "The value of an object with automatic storage duration shall not be read before it has been set",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "9.2": {
+    "text": "The initializer for an aggregate or union shall be enclosed in braces",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.3": {
+    "text": "Arrays shall not be partially initialized",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.4": {
+    "text": "An element of an object shall not be initialized more than once",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.5": {
+    "text": "Where designated initializers are used to initialize an array object the size of the array shall be specified explicitly",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.6": {
+    "text": "An initializer using chained designators shall not contain initializers without designators",
+    "category": "Required",
+    "decidable": true
+   },
+   "9.7": {
+    "text": "Atomic objects shall be appropriately initialized before being accessed",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "10.1": {
+    "text": "Operands shall not be of an inappropriate essential type",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.2": {
+    "text": "Expressions of essentially character type shall not be used inappropriately in addition and subtraction operations",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.3": {
+    "text": "The value of an expression shall not be assigned to an object with a narrower essential type or of a different essential type category",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.4": {
+    "text": "Both operands of an operator in which the usual arithmetic conversions are performed shall have the same essential type category",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.5": {
+    "text": "The value of an expression should not be cast to an inappropriate essential type",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "10.6": {
+    "text": "The value of a composite expression shall not be assigned to an object with wider essential type",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.7": {
+    "text": "If a composite expression is used as one operand of an operator in which the usual arithmetic conversions are performed then the other operand shall not have wider essential type",
+    "category": "Required",
+    "decidable": true
+   },
+   "10.8": {
+    "text": "The value of a composite expression shall not be cast to a different essential type category or a wider essential type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.1": {
+    "text": "Conversions shall not be performed between a pointer to a function and any other type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.2": {
+    "text": "Conversions shall not be performed between a pointer to an incomplete type and any other type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.3": {
+    "text": "A conversion shall not be performed between a pointer to object type and a pointer to a different object type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.4": {
+    "text": "A conversion shall not be performed between a pointer to object and an arithmetic type",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "11.5": {
+    "text": "A conversion should not be performed from pointer to void into pointer to object",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "11.6": {
+    "text": "A cast shall not be performed between pointer to void and an arithmetic type",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.8": {
+    "text": "A conversion shall not remove any const, volatile or _Atomic qualification from the type pointed to by a pointer",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.9": {
+    "text": "The macro NULL shall be the only permitted form of integer null pointer constant",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.10": {
+    "text": "The _Atomic qualifier shall not be applied to the incomplete type void",
+    "category": "Required",
+    "decidable": true
+   },
+   "11.11": {
+    "text": "Pointers shall not be implicitly compared to NULL",
+    "category": "Required",
+    "decidable": true
+   },
+   "12.1": {
+    "text": "The precedence of operators within expressions should be made explicit",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "12.2": {
+    "text": "The right hand operand of a shift operator shall lie in the range zero to one less than the width in bits of the essential type of the left hand operand",
+    "category": "Required",
+    "decidable": false
+   },
+   "12.3": {
+    "text": "The comma operator should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "12.4": {
+    "text": "Evaluation of constant expressions should not lead to unsigned integer wrap-around",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "12.5": {
+    "text": "The sizeof operator shall not have an operand which is a function parameter declared as 'array of type'",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "12.6": {
+    "text": "Structure and union members of atomic objects shall not be directly accessed",
+    "category": "Required",
+    "decidable": true
+   },
+   "13.1": {
+    "text": "Initializer lists shall not contain persistent side-effects",
+    "category": "Required",
+    "decidable": false
+   },
+   "13.2": {
+    "text": "The value of an expression and its persistent side-effects shall be the same under all permitted evaluation orders and shall be independent from thread interleaving",
+    "category": "Required",
+    "decidable": false
+   },
+   "13.3": {
+    "text": "A full expression containing an increment (++) or decrement (--) operator should have no other potential side effects other than that caused by the increment or decrement operator",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "13.4": {
+    "text": "The result of an assignment operator should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "13.5": {
+    "text": "The right hand operand of a logical && or || operator shall not contain persistent side effects",
+    "category": "Required",
+    "decidable": false
+   },
+   "13.6": {
+    "text": "The operand of the sizeof operator shall not contain any expression which has potential side-effects",
+    "category": "Required",
+    "decidable": true
+   },
+   "14.1": {
+    "text": "A loop counter shall not have essentially floating type",
+    "category": "Required",
+    "decidable": false
+   },
+   "14.2": {
+    "text": "A for loop shall be well-formed",
+    "category": "Required",
+    "decidable": false
+   },
+   "14.3": {
+    "text": "Controlling expressions shall not be invariant",
+    "category": "Required",
+    "decidable": false
+   },
+   "14.4": {
+    "text": "The controlling expression of an if-statement and the controlling expression of an iteration-statement shall have essentially Boolean type",
+    "category": "Required",
+    "decidable": true
+   },
+   "15.1": {
+    "text": "The goto statement should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "15.2": {
+    "text": "The goto statement shall jump to a label declared later in the same function",
+    "category": "Required",
+    "decidable": true
+   },
+   "15.3": {
+    "text": "Any label referenced by a goto statement shall be declared in the same block, or in any block enclosing the goto statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "15.4": {
+    "text": "There should be no more than one break or goto statement used to terminate any iteration statement",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "15.5": {
+    "text": "A function should have a single point of exit at the end",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "15.6": {
+    "text": "The body of an iteration-statement or a selection-statement shall be a compound-statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "15.7": {
+    "text": "All if ... else if constructs shall be terminated with an else statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.1": {
+    "text": "All switch statements shall be well-formed",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.2": {
+    "text": "A switch label shall only be used when the most closely-enclosing compound statement is the body of a switch statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.3": {
+    "text": "Every switch-clause shall be appropriately terminated",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.4": {
+    "text": "Every switch statement shall have a default label",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.5": {
+    "text": "A default label shall appear as either the first or the last switch label of a switch statement",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.6": {
+    "text": "Every switch statement shall have at least two switch-clauses",
+    "category": "Required",
+    "decidable": true
+   },
+   "16.7": {
+    "text": "A switch-expression shall not have essentially Boolean type",
+    "category": "Required",
+    "decidable": true
+   },
+   "17.1": {
+    "text": "The standard header file <stdarg.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "17.2": {
+    "text": "Functions shall not call themselves, either directly or indirectly",
+    "category": "Required",
+    "decidable": false
+   },
+   "17.3": {
+    "text": "A function shall not be declared implicitly",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "17.4": {
+    "text": "All exit paths from a function with non-void return type shall have an explicit return statement with an expression",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "17.5": {
+    "text": "The function argument corresponding to a parameter declared to have an array type shall have an appropriate number of elements",
+    "category": "Required",
+    "decidable": false
+   },
+   "17.7": {
+    "text": "The value returned by a function having non-void return type shall be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "17.8": {
+    "text": "A function parameter should not be modified",
+    "category": "Advisory",
+    "decidable": false
+   },
+   "17.9": {
+    "text": "A function declared with a _Noreturn function specifier shall not return to its caller",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "17.10": {
+    "text": "A function declared with a _Noreturn function specifier shall have void return type",
+    "category": "Required",
+    "decidable": true
+   },
+   "17.11": {
+    "text": "A function that never returns should be declared with a _Noreturn function specifier",
+    "category": "Advisory",
+    "decidable": false
+   },
+   "17.12": {
+    "text": "A function identifier should only be used with either a preceding &, or with a parenthesised parameter list",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "17.13": {
+    "text": "A function type shall not be type qualified",
+    "category": "Required",
+    "decidable": true
+   },
+   "18.1": {
+    "text": "A pointer resulting from arithmetic on a pointer operand shall address an element of the same array as that pointer operand",
+    "category": "Required",
+    "decidable": false
+   },
+   "18.2": {
+    "text": "Subtraction between pointers shall only be applied to pointers that address elements of the same array",
+    "category": "Required",
+    "decidable": false
+   },
+   "18.3": {
+    "text": "The relational operators >, >=, < and <= shall not be applied to expressions of pointer type except where they point into the same object",
+    "category": "Required",
+    "decidable": false
+   },
+   "18.4": {
+    "text": "The +, -, += and -= operators should not be applied to an expression of pointer type",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "18.5": {
+    "text": "Declarations should contain no more than two levels of pointer nesting",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "18.6": {
+    "text": "The address of an object with automatic or thread-local storage shall not be copied to another object that persists after the first object has ceased to exist",
+    "category": "Required",
+    "decidable": false
+   },
+   "18.7": {
+    "text": "Flexible array members shall not be declared",
+    "category": "Required",
+    "decidable": true
+   },
+   "18.8": {
+    "text": "Variable-length arrays shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "18.9": {
+    "text": "An object with temporary lifetime shall not undergo array-to-pointer conversion",
+    "category": "Required",
+    "decidable": true
+   },
+   "18.10": {
+    "text": "Pointers to variably-modified array types shall not be used",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "19.1": {
+    "text": "An object shall not be assigned or copied to an overlapping object",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "19.2": {
+    "text": "The union keyword should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "19.3": {
+    "text": "A union member shall not be read unless it has been previously set",
+    "category": "Required",
+    "decidable": false
+   },
+   "20.1": {
+    "text": "#include directives should only be preceded by preprocessor directives or comments",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "20.2": {
+    "text": "The ', \" or \\ characters and the /* or // character sequences shall not occur in a header file name",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.3": {
+    "text": "The #include directive shall be followed by either a <filename> or \"filename\" sequence",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.4": {
+    "text": "A macro shall not be defined with the same name as a keyword",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.5": {
+    "text": "#undef should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "20.6": {
+    "text": "Tokens that look like a preprocessing directive shall not occur within a macro argument",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.7": {
+    "text": "Expressions resulting from the expansion of macro parameters shall be appropriately delimited",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.8": {
+    "text": "The controlling expression of a #if or #elif preprocessing directive shall evaluate to 0 or 1",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.9": {
+    "text": "All identifiers used in the controlling expression of #if or #elif preprocessing directives shall be #define'd before evaluation",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.10": {
+    "text": "The # and ## preprocessor operators should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "20.11": {
+    "text": "A macro parameter immediately following a # operator shall not immediately be followed by a ## operator",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.12": {
+    "text": "A macro parameter used as an operand to the # or ## operators, which is itself subject to further macro replacement, shall only be used as an operand to these operators",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.13": {
+    "text": "A line whose first token is # shall be a valid preprocessing directive",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.14": {
+    "text": "All #else, #elif and #endif preprocessor directives shall reside in the same file as the #if, #ifdef or #ifndef directive to which they are related",
+    "category": "Required",
+    "decidable": true
+   },
+   "20.15": {
+    "text": "#define and #undef shall not be used on a reserved identifier or reserved macro name",
+    "category": "Required",
+    "decidable": true,
+    "renumbered_from": "21.1"
+   },
+   "21.3": {
+    "text": "The memory allocation and deallocation functions of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.4": {
+    "text": "The standard header file <setjmp.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.5": {
+    "text": "The standard header file <signal.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.6": {
+    "text": "The Standard Library input/output functions shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.7": {
+    "text": "The Standard Library functions atof, atoi, atol and atoll of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.8": {
+    "text": "The Standard Library functions abort, exit, getenv and system of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.9": {
+    "text": "The Standard Library functions bsearch and qsort of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.10": {
+    "text": "The Standard Library time and date functions shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.11": {
+    "text": "The standard header file <tgmath.h> should not be used",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "21.12": {
+    "text": "The standard header file <fenv.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.13": {
+    "text": "Any value passed to a function in <ctype.h> shall be representable as an unsigned char or be the value EOF",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.14": {
+    "text": "The Standard Library function memcmp shall not be used to compare null terminated strings",
+    "category": "Required",
+    "decidable": false
+   },
+   "21.15": {
+    "text": "The pointer arguments to the Standard Library functions memcpy, memmove and memcmp shall be pointers to qualified or unqualified versions of compatible types",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.16": {
+    "text": "The pointer arguments to the Standard Library function memcmp shall point to either a pointer type, an essentially signed type, an essentially unsigned type, an essentially Boolean type or an essentially enum type",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.17": {
+    "text": "Use of the string handling functions from <string.h> shall not result in accesses beyond the bounds of the objects referenced by their pointer parameters",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.18": {
+    "text": "The size_t argument passed to any function in <string.h> shall have an appropriate value",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.19": {
+    "text": "The pointers returned by the Standard Library functions localeconv, getenv, setlocale or strerror shall only be used as if they have pointer to const-qualified type",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.20": {
+    "text": "The pointer returned by the Standard Library functions asctime, ctime, gmtime, localtime, localeconv, getenv, setlocale, or strerror shall not be used following a subsequent call to the same function",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "21.21": {
+    "text": "The Standard Library system of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.22": {
+    "text": "All operand arguments to any type-generic macros declared in <tgmath.h> shall have an appropriate essential type",
+    "category": "Mandatory",
+    "decidable": true
+   },
+   "21.23": {
+    "text": "All operand arguments to any multi-argument type-generic macros declared in <tgmath.h> shall have the same standard type",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.24": {
+    "text": "The random number generator functions of <stdlib.h> shall not be used",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.25": {
+    "text": "All memory synchronization operations shall be executed in sequentially consistent order",
+    "category": "Required",
+    "decidable": true
+   },
+   "21.26": {
+    "text": "The Standard Library function mtx_timedlock() shall only be invoked on mutex objects of appropriate mutex type",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.1": {
+    "text": "All resources obtained dynamically by means of Standard Library functions shall be explicitly released",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.2": {
+    "text": "A block of memory shall only be freed if it was allocated by means of a Standard Library function",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.3": {
+    "text": "The same file shall not be open for read and write access at the same time on different streams",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.4": {
+    "text": "There shall be no attempt to write to a stream which has been opened as read-only",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.5": {
+    "text": "A pointer to a FILE object shall not be dereferenced",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.6": {
+    "text": "The value of a pointer to a FILE shall not be used after the associated stream has been closed",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.7": {
+    "text": "The macro EOF shall only be compared with the unmodified return value from any Standard Library function capable of returning EOF",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.8": {
+    "text": "The value of errno shall be set to zero prior to a call to an errno-setting-function",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.9": {
+    "text": "The value of errno shall be tested against zero after calling an errno-setting-function",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.10": {
+    "text": "The value of errno shall only be tested when the last function to be called was an errno-setting-function",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.11": {
+    "text": "A thread that was previously either joined or detached shall not be subsequently joined nor detached",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.12": {
+    "text": "Thread objects, thread synchronization objects, and thread-specific storage pointers shall only be accessed by the appropriate Standard Library functions",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.13": {
+    "text": "Thread objects, thread synchronization objects and thread-specific storage pointers shall have appropriate storage duration",
+    "category": "Required",
+    "decidable": true
+   },
+   "22.14": {
+    "text": "Thread synchronization objects shall be initialized before being accessed",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "22.15": {
+    "text": "Thread synchronization objects and thread-specific storage pointers shall not be destroyed until after all threads accessing them have terminated",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.16": {
+    "text": "All mutex objects locked by a thread shall be explicitly unlocked by the same thread",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.17": {
+    "text": "No thread shall unlock a mutex or call cnd_wait() or cnd_timedwait() for a mutex it has not locked before",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.18": {
+    "text": "Non-recursive mutexes shall not be recursively locked",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.19": {
+    "text": "A condition variable shall be associated with at most one mutex object",
+    "category": "Required",
+    "decidable": false
+   },
+   "22.20": {
+    "text": "Thread-specific storage pointers shall be created before being accessed",
+    "category": "Mandatory",
+    "decidable": false
+   },
+   "23.1": {
+    "text": "A generic selection should only be expanded from a macro",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "23.2": {
+    "text": "A generic selection that is not expanded from a macro shall not contain potential side effects in the controlling expression",
+    "category": "Required",
+    "decidable": true
+   },
+   "23.3": {
+    "text": "A generic selection should contain at least one non-default association",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "23.4": {
+    "text": "A generic association shall list an appropriate type",
+    "category": "Required",
+    "decidable": true
+   },
+   "23.5": {
+    "text": "A generic selection should not depend on implicit pointer type conversion",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "23.6": {
+    "text": "The controlling expression of a generic selection shall have an essential type that matches its standard type",
+    "category": "Required",
+    "decidable": true
+   },
+   "23.7": {
+    "text": "A generic selection that is expanded from a macro should evaluate its argument only once",
+    "category": "Advisory",
+    "decidable": true
+   },
+   "23.8": {
+    "text": "A default association shall appear as either the first or the last association of a generic selection",
+    "category": "Required",
+    "decidable": true
+   }
+  },
+  "directives": {
+   "1.1": {
+    "text": "Any implementation-defined behaviour on which the output of the program depends shall be documented and understood",
+    "tool_support": "Assisted"
+   },
+   "1.2": {
+    "text": "The use of language extensions should be minimised",
+    "tool_support": "Assisted"
+   },
+   "2.1": {
+    "text": "All source files shall compile without any compilation errors",
+    "tool_support": "Unassisted"
+   },
+   "3.1": {
+    "text": "All code shall be traceable to documented requirements",
+    "tool_support": "Unassisted"
+   },
+   "4.1": {
+    "text": "Run-time failures shall be minimized",
+    "tool_support": "Assisted"
+   },
+   "4.2": {
+    "text": "All usage of assembly language should be documented",
+    "tool_support": "Assisted"
+   },
+   "4.3": {
+    "text": "Assembly language shall be encapsulated and isolated",
+    "tool_support": "Assisted"
+   },
+   "4.4": {
+    "text": "Sections of code should not be \"commented out\"",
+    "tool_support": "Assisted"
+   },
+   "4.5": {
+    "text": "Identifiers in the same name space with overlapping visibility should be typographically unambiguous",
+    "tool_support": "Assisted"
+   },
+   "4.6": {
+    "text": "typedefs that indicate size and signedness should be used in place of basic integer types",
+    "tool_support": "Assisted"
+   },
+   "4.7": {
+    "text": "If a function returns error information, then that error information shall be tested",
+    "tool_support": "Assisted"
+   },
+   "4.8": {
+    "text": "If a pointer to a structure or union is never dereferenced within a translation unit, then the implementation of the object should be hidden",
+    "tool_support": "Assisted"
+   },
+   "4.9": {
+    "text": "A function should be used in preference to a function-like macro where they are interchangeable",
+    "tool_support": "Assisted"
+   },
+   "4.10": {
+    "text": "Precautions shall be taken in order to prevent the contents of a header file being included more than once",
+    "tool_support": "Assisted"
+   },
+   "4.11": {
+    "text": "The validity of values passed to library functions shall be checked",
+    "tool_support": "Unassisted"
+   },
+   "4.12": {
+    "text": "Dynamic memory allocation shall not be used",
+    "tool_support": "Assisted"
+   },
+   "4.13": {
+    "text": "Functions which are designed to provide operations on a resource should be called in an appropriate sequence",
+    "tool_support": "Assisted"
+   },
+   "4.14": {
+    "text": "The validity of values received from external sources shall be checked",
+    "tool_support": "Assisted"
+   },
+   "4.15": {
+    "text": "Evaluation of floating-point expressions shall not lead to the undetected generation of infinities and NaNs",
+    "tool_support": "Unassisted"
+   },
+   "5.1": {
+    "text": "There shall be no data races between threads",
+    "tool_support": "Assisted"
+   },
+   "5.2": {
+    "text": "There shall be no deadlocks between threads",
+    "tool_support": "Assisted"
+   },
+   "5.3": {
+    "text": "There shall be no dynamic thread creation",
+    "tool_support": "Unassisted"
+   }
+  }
+ }
+}

@@ -7,6 +7,34 @@ description: Write, review, and fix embedded C against MISRA C coding standards 
 
 Reference data and a working method for MISRA C compliance in embedded C.
 
+## Use the CLI when it is installed
+
+This skill ships with a deterministic companion tool. **Check for it once per session**
+with `python -m misra_cli --version` (or `misra --version`).
+
+If it runs, prefer it and **do not read the reference tables** - they are the fallback,
+and loading one costs thousands of tokens to answer what a command answers in one line:
+
+| Instead of | Run |
+|---|---|
+| reading a rule table to quote a rule | `python -m misra_cli rule 10.3 -e 2023` |
+| scanning for rules about a topic | `python -m misra_cli rules --grep pointer --category required` |
+| reading a C file and judging it rule by rule | `python -m misra_cli check src/ -e 2023 --format json` |
+| transcribing a compliance matrix | `python -m misra_cli matrix -e 2023 -o matrix.md` |
+
+`check` needs cppcheck installed; `python -m misra_cli doctor` says whether it is. The
+findings come back already labelled with category and decidability, so spend your tokens
+on explaining each one and writing the fix - not on re-deriving what the rule says.
+
+Exit codes: `0` clean, `1` violations found, `2` tool error. Never report a `2` as "no
+violations" - it means the run did not happen.
+
+The tool reports only what cppcheck can prove, which is roughly the decidable subset.
+Undecidable rules and all directives still need your reading of the code. Say which is
+which. If the CLI is not installed, fall back to the tables below and mention in one
+line that `pip install git+https://github.com/RayenBof97/claude-skill-misra-c` makes
+lookups and checks cheaper.
+
 ## Pick the edition first
 
 Never answer a rule question without knowing the edition - numbering differs.
@@ -38,8 +66,10 @@ must fix the code or may deviate.
 
 1. Confirm edition and which categories are in scope (most projects: Mandatory +
    Required enforced, Advisory best-effort).
-2. Read the relevant reference file - do not quote rule text from memory.
-3. Walk the file and report violations as:
+2. Run `python -m misra_cli check <paths> -e <edition> --format json` if the CLI is
+   installed, and start from its findings. Only if it is not, read the relevant
+   reference file - either way, never quote rule text from memory.
+3. Walk the file for what the tool cannot decide, and report violations as:
    `file:line - Rule X.Y (Required, Decidable): <what is wrong> -> <concrete fix>`
 4. Group by rule, most severe (Mandatory, then Required) first.
 5. Separate "tool-decidable violations" from "needs review/deviation" (undecidable rules
@@ -90,8 +120,8 @@ Mandatory rules get no deviation - say so and change the code.
 
 Point users at a certified checker rather than implying your review replaces one:
 
-- `cppcheck --addon=misra --addon-misra-rule-texts=<texts.txt> src/` - free, partial
-  coverage; rule texts are not redistributable so the user supplies them.
+- `python -m misra_cli check src/` - this skill's wrapper around cppcheck's MISRA addon;
+  it supplies the rule-texts file and labels every finding. Free, partial coverage.
 - Commercial: Perforce QAC (the source of the reference tables here), LDRA, Polyspace,
   PC-lint Plus, Parasoft C/C++test. These carry the tool-qualification evidence a safety
   case needs.
