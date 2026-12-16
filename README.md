@@ -6,33 +6,118 @@
   <img src="https://img.shields.io/badge/Rules-200%20%2B%2021%20directives-1a7f37?style=for-the-badge" alt="Rule count">
   <img src="https://img.shields.io/badge/Claude-Skill-d97757?style=for-the-badge" alt="Claude Skill">
   <img src="https://img.shields.io/badge/CLI-Python%203.11%2B-3776ab?style=for-the-badge&logo=python&logoColor=white" alt="Python CLI">
-  <img src="https://img.shields.io/badge/Domain-Embedded%20C-555?style=for-the-badge&logo=c&logoColor=white" alt="Embedded C">
+  <img src="https://img.shields.io/badge/Licence-MIT-555?style=for-the-badge" alt="MIT">
 </p>
 
 <p align="center">
   <b>Write, review and fix embedded C against the MISRA C coding standards.</b><br>
-  Two halves, usable together or apart.
+  A reference your AI assistant can read, and a command-line tool that checks code.
 </p>
 
-| | What it is | Who runs it |
+---
+
+## Contents
+
+- [What is this?](#what-is-this)
+- [What is MISRA C?](#what-is-misra-c)
+- [Why a CLI and not just a skill?](#why-a-cli-and-not-just-a-skill)
+- [Requirements](#requirements)
+- [Install](#install)
+- [Quick start](#quick-start)
+- [Using the CLI](#using-the-cli)
+- [Using the skill with Claude](#using-the-skill-with-claude)
+- [What MISRA-conformant code looks like](#what-misra-conformant-code-looks-like)
+- [How it works inside](#how-it-works-inside)
+- [Troubleshooting](#troubleshooting)
+- [Limits](#limits--read-this-before-using-it-for-a-safety-case)
+- [Contributing](#contributing)
+
+---
+
+## What is this?
+
+Two halves of one job, usable together or apart.
+
+| | What it is | Who runs it | Needs |
+|---|---|---|---|
+| **`misra-c/`** — the skill | A folder of Markdown: every rule for three MISRA editions, a review method, common fixes, a deviation template | Claude, automatically, when your prompt touches MISRA | Claude Code / Claude Desktop |
+| **`misra` — the CLI** | A program: rule lookup, violation checking, compliance matrices | You, your CI pipeline, and Claude | Python 3.11+ (cppcheck for checking) |
+
+**A Claude Skill** is a folder of instructions you drop into `~/.claude/skills/`. Claude
+reads only its one-line description most of the time, and loads the rest **on demand** —
+when the task actually calls for it. So 700 lines of rule tables cost you nothing until
+you ask a MISRA question.
+
+**The CLI** is an ordinary Python command-line tool. Nothing about it is AI-specific: it
+works in a terminal, in a git hook and in CI exactly the same way.
+
+---
+
+## What is MISRA C?
+
+C lets you write code that compiles cleanly and still behaves unpredictably — signed
+overflow, implicit conversions that silently lose bits, `switch` cases falling through,
+pointer arithmetic running off an array. In a web server that's a bug. In a brake
+controller, an infusion pump or a flight surface it's a hazard.
+
+**MISRA C** is a set of guidelines from The MISRA Consortium that forbids the constructs
+most likely to cause those failures. It is the de-facto coding standard for automotive,
+medical, industrial and aerospace C, and functional-safety standards (ISO 26262,
+IEC 61508, DO-178C) expect you to follow a standard like it.
+
+Guidelines come in two kinds and three categories:
+
+| | Meaning |
+|---|---|
+| **Rule** | Checkable from the source code, at least in principle |
+| **Directive** | Needs documentation, design evidence or review — no tool can prove it |
+| **Mandatory** | Never deviate. The code must change |
+| **Required** | Deviate only with a formal, approved **deviation record** |
+| **Advisory** | Deviate with a lighter record |
+
+And each rule is **Decidable** (a tool can always answer) or **Undecidable** (it cannot,
+in general — a human must judge). Those two facts decide whether a finding is "fix it" or
+"justify it", which is why this project attaches them to every rule and every finding.
+
+The editions covered here:
+
+| Edition | Guidelines | Use when |
 |---|---|---|
-| **`misra-c/`** | A [Claude Skill](https://docs.claude.com/en/docs/claude-code/skills): rule tables, a review method, common fixes, a deviation template | Claude, when your prompt touches MISRA |
-| **`misra` CLI** | A deterministic tool: rule lookup, cppcheck-backed violation checking, compliance matrices | You, your CI, and Claude |
+| **MISRA C:2004** | 142 rules | Legacy C90 projects |
+| **MISRA C:2023** | 200 rules + 21 directives | Current mainstream (C90/C99/C11/C18) |
+| **MISRA C:2025** | 201 rules + 22 directives | Newest; adds C23 handling |
 
-The CLI exists because looking a rule up and running a checker are *deterministic* work. A
-language model doing them is slower, costlier and less repeatable than a program. The skill
-is told to call the CLI when it is installed and to keep its tokens for the part that needs
-judgment — explaining a finding, writing the fix, drafting a deviation.
+> Rule numbers are **not** portable between editions. 2004's Rule 14.4 ("no goto") is not
+> 2023's Rule 14.4. Both halves of this project refuse to guess across editions.
 
-What that is worth, measured on this repo (≈3.7 chars/token):
+---
 
-| Job | Reading the tables | Calling the CLI |
+## Why a CLI and not just a skill?
+
+Because looking a rule up and running a checker are *deterministic* jobs. A language model
+doing them is slower, costlier and gives a slightly different answer every time.
+
+Measured on this repository (≈3.7 characters per token):
+
+| Job | Claude reading the tables | Calling the CLI |
 |---|---|---|
 | Quote one rule | ~7,200 tokens | **~53** |
-| Review a C file | ~8,200 tokens, before the file itself | **0** — findings arrive already labelled |
-| Compliance matrix | ~10,000 tokens, hand-transcribed | **0** — written straight to disk |
+| Review a C file | ~8,200 tokens *before* the file itself | **0** — findings arrive already labelled |
+| Produce a compliance matrix | ~10,000 tokens, hand-transcribed | **0** — written straight to disk |
 
-And the results stop varying run to run.
+The skill is told to call the CLI when it is installed, and to spend its tokens on the
+part that genuinely needs judgment: explaining a finding, writing the fix, drafting a
+deviation record.
+
+---
+
+## Requirements
+
+| For | You need |
+|---|---|
+| The skill | Claude Code or Claude Desktop |
+| `misra rule` / `rules` / `matrix` / `rule-texts` | Python 3.11+ *(3.9–3.10 very likely work, untested)* |
+| `misra check` | the above **plus** [cppcheck](https://cppcheck.sourceforge.io/) 2.x |
 
 ---
 
@@ -43,11 +128,12 @@ git clone https://github.com/RayenBof97/claude-skill-misra-c.git
 cd claude-skill-misra-c
 ```
 
-**The skill** (Claude reads it):
+### 1. The skill
 
 ```bash
-cp -r misra-c ~/.claude/skills/            # all projects
-# or: cp -r misra-c <your-project>/.claude/skills/
+cp -r misra-c ~/.claude/skills/              # every project
+# or, for one project only:
+mkdir -p <your-project>/.claude/skills && cp -r misra-c <your-project>/.claude/skills/
 ```
 
 <details>
@@ -58,28 +144,43 @@ Copy-Item -Recurse misra-c "$env:USERPROFILE\.claude\skills\"
 ```
 </details>
 
-**The CLI** (you, CI and Claude run it):
+Restart Claude Code, then type `/misra-c` to confirm it loaded.
+
+### 2. The CLI
 
 ```bash
 pip install git+https://github.com/RayenBof97/claude-skill-misra-c
-misra doctor          # or: python -m misra_cli doctor
+misra doctor
 ```
 
-`python -m misra_cli` always works; the short `misra` form needs Python's scripts
-directory on your `PATH`. For `misra check` you also need cppcheck:
+`python -m misra_cli` is equivalent and always works; the short `misra` form needs
+Python's scripts directory on your `PATH`.
+
+### 3. cppcheck — only for `misra check`
 
 | | |
 |---|---|
 | Windows | `winget install Cppcheck.Cppcheck` |
 | macOS | `brew install cppcheck` |
-| Debian/Ubuntu | `sudo apt install cppcheck` |
+| Debian / Ubuntu | `sudo apt install cppcheck` |
 
-`misra doctor` tells you what is missing.
+`misra doctor` prints what is installed and what is missing:
 
-> **Windows note.** cppcheck's MISRA checking is a Python addon (`addons/misra.py`), and
+```console
+$ misra doctor
+python    3.13.7  (C:\Program Files\Python313\python.exe)
+rules     MISRA C:2004: 142 rules, 0 directives
+rules     MISRA C:2023: 200 rules, 21 directives
+rules     MISRA C:2025: 201 rules, 22 directives
+cppcheck  Cppcheck 2.23.0  (C:\Program Files\Cppcheck\cppcheck.exe)
+
+Ready: `misra check <paths>` will run.
+```
+
+> **Windows note.** cppcheck's MISRA checking is a Python addon (`addons/misra.py`) and
 > the winget package ships the binary without it. If `misra check` says *"Did not find
-> addon misra.py"*, fetch the addon for **your** cppcheck version (`cppcheck --version`)
-> and point at it — no admin needed:
+> addon misra.py"*, fetch the addon for **your** cppcheck version (`cppcheck --version`).
+> No administrator rights needed:
 >
 > ```powershell
 > $v = "2.23.0"                       # must match your cppcheck
@@ -91,22 +192,43 @@ directory on your `PATH`. For `misra check` you also need cppcheck:
 > setx MISRA_ADDON_SCRIPT "$d\misra.py"
 > ```
 >
-> Then reopen the shell and run `misra doctor`. Per-run alternative:
+> Reopen the shell and run `misra doctor`. Per-run alternative:
 > `misra check src/ --addon-script path\to\misra.py`.
 > `misra rule`, `misra rules` and `misra matrix` need none of this.
 
 ---
 
-## The CLI
+## Quick start
 
-| Command | Does | Needs cppcheck |
+```bash
+misra rule 10.3                       # what does a rule say?
+misra rules --grep pointer            # which rules are about pointers?
+misra check src/                      # what is wrong with my code?
+misra matrix -o compliance.md         # start a compliance matrix
+```
+
+Then, in Claude:
+
+> *Review `src/can.c` against MISRA C:2023, Mandatory and Required only.*
+
+---
+
+## Using the CLI
+
+| Command | Does | cppcheck |
 |---|---|---|
-| `misra rule 10.3 [-e 2023] [--json]` | One rule: text, category, decidability | no |
-| `misra rules [--category required] [--grep pointer] [--json]` | Filtered list | no |
-| `misra check src/ [--categories mandatory,required] [--format json]` | Violations, labelled with category | **yes** |
-| `misra matrix [-e 2025] [--format md\|csv] -o FILE` | Compliance-matrix skeleton | no |
-| `misra rule-texts -o FILE` | The rule-texts file cppcheck's addon needs | no |
+| `misra rule <id>` | One rule or directive: text, category, decidability | no |
+| `misra rules` | List and filter the rule set | no |
+| `misra check <paths>` | Find violations in C source | **yes** |
+| `misra matrix` | Compliance-matrix skeleton (Markdown or CSV) | no |
+| `misra rule-texts` | The rule-texts file cppcheck's addon needs | no |
 | `misra doctor` | What is installed, and what to install | no |
+
+Every command takes `-e / --edition {2004,2023,2025}` (default **2023**).
+
+### `misra rule` — look one up
+
+Accepts `10.3`, `Rule 10.3`, `Dir 4.12`, even cppcheck's own `misra-c2012-10.3`.
 
 ```console
 $ misra rule 10.3
@@ -114,18 +236,41 @@ Rule 10.3 (Required, Decidable)  [MISRA C:2023]
 The value of an expression shall not be assigned to an object with a narrower essential
 type or of a different essential type category
 
+$ misra rule "Dir 4.12"
+Dir 4.12 (Directive, Assisted)  [MISRA C:2023]
+Dynamic memory allocation shall not be used
+
 $ misra rule 5.10 -e 2025
 Rule 5.10 (Required, Decidable)  [MISRA C:2025]
 A reserved identifier or reserved macro name shall not be declared
 (was Rule 21.2 in C:2023)
+```
 
+`--json` gives a machine-readable object instead.
+
+### `misra rules` — search the rule set
+
+```console
+$ misra rules --category required --grep "essential type"
+Rule 10.1 (Required, Decidable)  Operands shall not be of an inappropriate essential type
+Rule 10.2 (Required, Decidable)  Expressions of essentially character type shall not be ...
+...
+8 guideline(s)
+```
+
+Filters: `--category mandatory|required|advisory`, `--grep TEXT`,
+`--kind rules|directives|all`, `--json`.
+
+### `misra check` — find violations
+
+```console
 $ misra check tests/fixtures/violations.c
 tests/fixtures/violations.c:6:19  Rule 7.1 (Required, Decidable)
     Octal constants shall not be used
 tests/fixtures/violations.c:9:0  Rule 20.7 (Required, Decidable)
     Expressions resulting from the expansion of macro parameters shall be enclosed in parentheses
 tests/fixtures/violations.c:17:19  Rule 10.3 (Required, Decidable)
-    The value of an expression shall not be assigned to an object with a narrower essential type or of a different essential type category
+    The value of an expression shall not be assigned to an object with a narrower essential type
 tests/fixtures/violations.c:25:9  Rule 15.5 (Advisory, Decidable)
     A function should have a single point of exit at the end
 tests/fixtures/violations.c:32:9  Rule 16.3 (Required, Decidable)
@@ -134,31 +279,75 @@ tests/fixtures/violations.c:32:9  Rule 16.3 (Required, Decidable)
 10 violation(s): 2 Advisory, 8 Required
 ```
 
-*(abridged — that is real output from CI, not a mock-up)*
+*(abridged — real output, reproduced by CI on every push)*
 
-Exit codes — `0` clean, `1` violations found, `2` the run failed. That makes it a CI gate
-or a pre-commit hook, not just something Claude calls:
+Useful flags:
+
+| Flag | Effect |
+|---|---|
+| `--categories mandatory,required` | Report only those categories |
+| `--format json` | Structured output for tooling (and for Claude) |
+| `--cppcheck PATH` | Use a specific cppcheck binary |
+| `--addon-script PATH` | Use a specific `misra.py` |
+| `--cppcheck-arg ARG` | Pass anything else through to cppcheck (repeatable) |
+
+**Exit codes** — this is what makes it usable beyond an interactive terminal:
+
+| Code | Meaning |
+|---|---|
+| `0` | No violations in the selected categories |
+| `1` | Violations found |
+| `2` | The run failed (cppcheck missing or broken, bad path, unknown rule) |
+
+A `2` is never dressed up as a clean result. If cppcheck cannot run, you get an error —
+not "no violations found". In a safety tool, a false "clean" is the worst possible output.
+
+As a CI gate:
 
 ```yaml
 - run: misra check src/ --categories mandatory,required
 ```
 
-A `2` never masquerades as a clean run. If cppcheck is missing or its installation is
-broken, you get an error, not "no violations found".
+As a pre-commit hook:
 
-### Editions
+```bash
+#!/bin/sh
+git diff --cached --name-only --diff-filter=ACM | grep '\.c$' | xargs -r misra check
+```
 
-`misra check` supports `-e 2023` (default) and `-e 2025`; cppcheck's addon implements the
+**Recording a deviation in the code** — cppcheck's inline suppressions are honoured, so a
+justified violation stops being reported:
+
+```c
+/* Deviation: Rule 11.4 — memory-mapped register, address fixed by the linker script. */
+/* cppcheck-suppress misra-c2012-11.4 */
+volatile uint32_t *const uart = (volatile uint32_t *)0x40011000U;
+```
+
+### Editions and `check`
+
+`misra check` supports `-e 2023` (default) and `-e 2025`. cppcheck's addon implements the
 2012-series numbering that both share, and the two rules C:2025 renumbered
-(`21.1`→`20.15`, `21.2`→`5.10`) are translated for you. C:2004 is available for `rule`,
-`rules` and `matrix`.
+(`21.1`→`20.15`, `21.2`→`5.10`) are translated for you, so findings match the edition you
+asked for. C:2004 is available for `rule`, `rules` and `matrix`, but not for `check`.
+
+### `misra matrix` — the compliance matrix
+
+A claim of MISRA compliance needs a row for *every* guideline saying Compliant, Deviation,
+Disapplied or Not applicable. This gives you that skeleton, pre-filled with id, category
+and decidability:
+
+```bash
+misra matrix -e 2023 -o compliance.md      # 221 rows
+misra matrix -e 2025 --format csv -o compliance.csv
+```
 
 ---
 
-## The skill
+## Using the skill with Claude
 
-Claude loads it on demand — when you mention MISRA, a rule number, ISO 26262 / IEC 61508 /
-DO-178C, or ask whether some C is compliant. Force it with `/misra-c`.
+Claude loads the skill **on demand** — when you mention MISRA, a rule number, ISO 26262 /
+IEC 61508 / DO-178C, or ask whether some C is compliant. Force it with `/misra-c`.
 
 ```mermaid
 flowchart TD
@@ -174,23 +363,30 @@ flowchart TD
     H -- no --> J["Fix applied or proposed"]
 ```
 
-Example prompts:
+Things to ask it:
 
-> *Review `drivers/can.c` against MISRA C:2023, Mandatory and Required only.*
-> *What does Rule 10.3 say, and is it Required?*
-> *Write a lock-free ring buffer for a Cortex-M4, MISRA C:2025 compliant.*
-> *This file was written for MISRA C:2004. What breaks under C:2023?*
-> *I need an integer-to-pointer cast at `mmio.c:88`. Write me the deviation record.*
+| You want | Say |
+|---|---|
+| A review | *Review `drivers/can.c` against MISRA C:2023, Mandatory and Required only.* |
+| An explanation | *What does Rule 10.3 say, and why does it exist?* |
+| New code | *Write a lock-free ring buffer for a Cortex-M4, MISRA C:2025 compliant.* |
+| A migration | *This file was written for MISRA C:2004. What breaks under C:2023?* |
+| A deviation record | *I need an integer-to-pointer cast at `mmio.c:88`. Write the deviation record.* |
+| A fix | *Fix every Required violation in this file and show me the diff.* |
 
-To apply it to every C file in a project, add one line to that project's `CLAUDE.md`:
+To apply it to every C file in a project without asking each time, add one line to that
+project's `CLAUDE.md`:
 
 ```markdown
 All C in this repo must be MISRA C:2023 compliant — use the misra-c skill.
 ```
 
+What the skill will *not* do: tell you the code is compliant. It separates what the tool
+proved from what still needs your judgment, and says which is which.
+
 ---
 
-## What it changes in generated code
+## What MISRA-conformant code looks like
 
 <table>
 <tr><th>Typical C</th><th>MISRA C</th></tr>
@@ -225,16 +421,20 @@ if ((idx >= 0) && ((uint32_t)idx < count)) { }
 uint32_t n = 100U;
 ```
 </td></tr>
+<tr><td>Rules 14.4, 15.6, 10.6, 20.7, 10.4, 7.2 violated</td><td>Boolean condition, braced body, explicit conversions</td></tr>
 </table>
 
 Plus, by default: fixed-width `<stdint.h>` types (Dir 4.6), no dynamic allocation
-(Dir 4.12 / Rule 21.3), no `<stdio.h>` / `<stdlib.h>` process calls (Rules 21.6–21.12),
-`switch` with `default` and terminated clauses (Rules 16.1–16.7), `static` on everything
-file-local (Rules 8.7–8.8).
+(Dir 4.12 / Rule 21.3), no `<stdio.h>` or `<stdlib.h>` process calls (Rules 21.6–21.12),
+every `switch` with a `default` and terminated clauses (Rules 16.1–16.7), `static` on
+everything file-local (Rules 8.7–8.8).
+
+More patterns, each with a before/after fix, are in
+[`misra-c/references/common-violations.md`](misra-c/references/common-violations.md).
 
 ---
 
-## Layout
+## How it works inside
 
 ```
 misra-c/                                # the skill
@@ -245,44 +445,86 @@ misra-c/                                # the skill
     ├── misra-c-2004-rules.md           # 142 legacy rules            <- source of truth
     └── common-violations.md            # the patterns behind most findings
 src/misra_cli/                          # the CLI
-├── rules.py  check.py  report.py  __main__.py
+├── rules.py                            # load and query the rule database
+├── check.py                            # cppcheck discovery, invocation, parsing
+├── report.py                           # matrix and rule-texts emitters
+├── __main__.py                         # argparse, exit codes
 └── data/rules.json                     # GENERATED from the Markdown above
 scripts/build_rules.py                  # the generator
-tests/                                  # pytest; the cppcheck tests skip without it
+tests/                                  # pytest, incl. a fixture of planted violations
 ```
 
-The rule database is **generated from the skill's own Markdown tables**, and C:2025 is
-generated by applying the delta to the C:2023 table. CI regenerates `rules.json` and fails
-on any diff, so the tool and the documentation cannot drift apart. Edit the Markdown, then:
+Three design decisions worth knowing:
+
+**One source of truth.** `rules.json` is generated from the skill's own Markdown tables,
+and the C:2025 set is generated by applying the delta to the C:2023 table — so the 2023→2025
+changes are written down exactly once. CI regenerates the JSON and fails on any diff, so
+the tool and the documentation cannot drift apart. After editing a table:
 
 ```bash
 python scripts/build_rules.py
 ```
+
+The generator asserts the expected counts (142 / 200+21 / 201+22), so a parsing slip fails
+the build instead of silently shipping a rule set with holes in it.
+
+**The CLI does not parse C.** cppcheck does, and does it better than a from-scratch parser
+would. What this adds is the join: every finding gets its category and decidability from
+the database, filtered how you asked, in the numbering of the edition you asked for.
+
+**Findings are data.** `--format json` exists so Claude, a dashboard or a CI script can
+consume the same output a human reads.
+
+---
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| `misra: command not found` | Python's scripts directory is not on `PATH`. Use `python -m misra_cli` instead |
+| `cppcheck is not installed or not on PATH` | Install it (see above), or pass `--cppcheck /path/to/cppcheck` |
+| `Did not find addon misra.py` | Your cppcheck package ships without the Python addons — see the Windows note above |
+| `Your Cppcheck installation is broken` | An incomplete install; reinstall cppcheck. The tool exits `2` rather than reporting a clean file |
+| `misra check` finds nothing in obviously bad code | cppcheck needs to resolve your includes. Try `--cppcheck-arg -I --cppcheck-arg include/` |
+| `cppcheck's addon implements the 2012-series numbering` | `check` does not support `-e 2004`. Use `-e 2023` or `-e 2025` |
+| Claude reads the tables instead of running the CLI | It checks once per session — confirm with `misra doctor`, and that the skill is the current version |
+| CI fails with *"rules.json is stale"* | You edited a Markdown table; run `python scripts/build_rules.py` and commit the result |
 
 ---
 
 ## Limits — read this before using it for a safety case
 
 - **Neither half is a certified static analyser.** A compliance claim needs a qualified
-  tool: Perforce QAC, LDRA, Polyspace, PC-lint Plus, Parasoft C/C++test.
+  tool with tool-qualification evidence: Perforce QAC, LDRA, Polyspace, PC-lint Plus,
+  Parasoft C/C++test.
 - **cppcheck's MISRA addon covers roughly the decidable subset** of the guidelines.
-  `misra check` reports what it can prove and never prints "compliant"; undecidable rules
+  `misra check` reports what it can prove and never prints "compliant". Undecidable rules
   and every directive still need human review.
-- **Rule texts are paraphrases** from publicly published tool enforcement tables, not the
-  MISRA documents. The official PDFs carry the Amplification, Rationale and Exception text
-  for every rule, and formal work needs them: [misra.org.uk](https://www.misra.org.uk/).
+- **Rule texts are paraphrases** taken from publicly published tool enforcement tables,
+  not from the MISRA documents. The official PDFs carry the Amplification, Rationale and
+  Exception text for every rule, and formal work needs them:
+  [misra.org.uk](https://www.misra.org.uk/).
 - **No logo is reproduced here.** "MISRA", "MISRA C" and "MISRA C++" are registered
   trademarks of The MISRA Consortium Limited. This is an unofficial, independent project
-  with no affiliation to or endorsement from MISRA.
+  with no affiliation to, or endorsement from, MISRA.
 
-## Licence
-
-[MIT](LICENSE) — the skill files and the CLI in this repository.
-
-The MISRA guidelines themselves are **not** covered by it.
+---
 
 ## Contributing
 
 Corrections to rule text, category or decidability are very welcome — open an issue with
-the edition, the rule number and the official wording. Edit the Markdown table, run
-`python scripts/build_rules.py`, and commit both.
+the edition, the rule number and the official wording.
+
+To change the rule data: edit the Markdown table under `misra-c/references/`, run
+`python scripts/build_rules.py`, and commit both the table and the regenerated
+`rules.json`. CI enforces that the two agree.
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+```
+
+## Licence
+
+[MIT](LICENSE) — the skill files and the CLI in this repository.
+The MISRA guidelines themselves are **not** covered by it.
