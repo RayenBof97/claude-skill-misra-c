@@ -24,10 +24,20 @@ TEMPLATE = SEP.join(["{file}", "{line}", "{column}", "{severity}", "{id}", "{mes
 FINDING_ID = re.compile(r"misra[-_]c?2?0?1?2?[-_](\d+\.\d+)", re.I)
 # Messages that mean the run did not happen, not that the code is clean.
 FATAL = re.compile(
-    r"failed to load|installation is broken|could not find addon|"
+    r"failed to load|installation is broken|did not find addon|could not find addon|"
     r"python.*not found|no such file or directory|internal error",
     re.I,
 )
+ADDON_HELP = """cppcheck cannot find its MISRA addon (addons/misra.py).
+
+Some cppcheck packages - the Windows winget build among them - ship the binary
+without the Python addons. Fix it either way:
+
+  * install a build that includes them (the official installer from
+    https://cppcheck.sourceforge.io/, or `apt`/`brew` on Linux and macOS), or
+  * fetch misra.py for your cppcheck version and point at it:
+        misra check src/ --addon-script path/to/misra.py
+    (or set MISRA_ADDON_SCRIPT once in your environment)"""
 
 INSTALL_HINT = {
     "Windows": "winget install Cppcheck.Cppcheck",
@@ -80,12 +90,30 @@ def _renames(edition_name: str) -> dict[str, str]:
     return mapping
 
 
+def find_addon_script(exe: str, explicit: str | None = None) -> str:
+    """Which misra addon to run: an explicit path, one beside cppcheck, or 'misra'.
+
+    Plain 'misra' lets cppcheck resolve the addon from its own install, which is what
+    works on Linux and macOS. Windows packages often omit addons/, hence the override.
+    """
+    for candidate in (explicit, os.environ.get("MISRA_ADDON_SCRIPT")):
+        if candidate:
+            if not Path(candidate).is_file():
+                raise rules.MisraError(f"no misra addon script at {candidate!r}")
+            return str(Path(candidate).resolve())
+    beside = Path(exe).resolve().parent / "addons" / "misra.py"
+    if beside.is_file():
+        return str(beside)
+    return "misra"
+
+
 def run(
     paths: list[str],
     edition_name: str | None = None,
     categories: list[str] | None = None,
     cppcheck: str | None = None,
     extra_args: list[str] | None = None,
+    addon_script: str | None = None,
 ) -> tuple[list[dict], list[str]]:
     """Returns (findings, notes). Each finding carries file/line/rule/category/text."""
     edition_name = str(edition_name or rules.DEFAULT_EDITION)
@@ -106,7 +134,12 @@ def run(
         texts.write_text(report.rule_texts(edition_name), encoding="utf-8")
         addon = Path(tmp) / "misra.json"
         addon.write_text(
-            json.dumps({"script": "misra", "args": [f"--rule-texts={texts}"]}),
+            json.dumps(
+                {
+                    "script": find_addon_script(exe, addon_script),
+                    "args": [f"--rule-texts={texts}"],
+                }
+            ),
             encoding="utf-8",
         )
 
@@ -126,12 +159,17 @@ def run(
 
     # cppcheck exits 0 even when it reports violations, so a non-zero code means the
     # run itself failed. Never report "no violations" for a run that did not happen.
-    fatal = [n for n in notes if FATAL.search(n)]
+    # cppcheck reports some setup failures on stdout, not stderr.
+    complaints = notes + [l.strip() for l in (proc.stdout or "").splitlines() if l.strip()]
+    fatal = [n for n in complaints if FATAL.search(n)]
     if proc.returncode != 0 or fatal:
-        detail = "\n  ".join(fatal or notes or [(proc.stdout or "").strip()])
-        raise rules.MisraError(
+        detail = "\n  ".join(fatal or complaints or ["(no output)"])
+        message = (
             f"cppcheck failed (exit {proc.returncode}); no results to report.\n  {detail}"
         )
+        if any("addon" in n.lower() for n in fatal):
+            message += "\n\n" + ADDON_HELP
+        raise rules.MisraError(message)
 
     if categories:
         wanted = {c.lower() for c in categories}

@@ -91,11 +91,15 @@ def test_missing_cppcheck_message_names_the_install_command(monkeypatch):
 
 
 def cppcheck_works() -> bool:
-    exe = shutil.which("cppcheck")
-    if not exe:
+    """A usable cppcheck AND its misra addon: some packages ship without addons/."""
+    if not shutil.which("cppcheck"):
         return False
-    out = subprocess.run([exe, "--version"], capture_output=True, text=True)
-    return out.returncode == 0
+    out = subprocess.run(
+        [sys.executable, "-m", "misra_cli", "check", str(FIXTURE), "--format", "json"],
+        capture_output=True,
+        text=True,
+    )
+    return out.returncode in (0, 1)
 
 
 needs_cppcheck = pytest.mark.skipif(

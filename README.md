@@ -76,6 +76,14 @@ directory on your `PATH`. For `misra check` you also need cppcheck:
 
 `misra doctor` tells you what is missing.
 
+> **Windows note.** cppcheck's MISRA checking is a Python addon (`addons/misra.py`), and
+> the winget package ships the binary without it. If `misra check` says *"Did not find
+> addon misra.py"*, either install from the
+> [official installer](https://cppcheck.sourceforge.io/), or fetch `misra.py` for your
+> cppcheck version and point at it:
+> `misra check src/ --addon-script path\to\misra.py` (or set `MISRA_ADDON_SCRIPT`).
+> `misra rule`, `misra rules` and `misra matrix` need none of this.
+
 ---
 
 ## The CLI

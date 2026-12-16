@@ -67,6 +67,11 @@ def build_parser() -> argparse.ArgumentParser:
         dest="extra_args",
         help="extra argument passed through to cppcheck (repeatable)",
     )
+    chk.add_argument(
+        "--addon-script",
+        metavar="PATH",
+        help="path to cppcheck's misra.py, for packages that ship without addons/",
+    )
 
     mat = sub.add_parser("matrix", help="emit a compliance-matrix skeleton")
     _add_edition(mat)
@@ -125,6 +130,7 @@ def main(argv: list[str] | None = None) -> int:
                 categories,
                 args.cppcheck,
                 args.extra_args,
+                args.addon_script,
             )
             if args.format == "json":
                 print(
